@@ -6,14 +6,19 @@ The most satisfying squishy toy on the internet.
 
 ## What's inside
 
-- **21 squishies to unlock**: mochi, wobbly pudding, boingy frog, slow-rise bread, slime, octopus, unicorn, all the way up to the Royal Squish
-- **Real jelly physics**: tap to squish, hold to squeeze deeper, drag up to stretch it tall and let go for a big boing
-- **Every squishy sounds different**: squish, squelch, boing, pop, jelly wobble and sparkle sounds, all made live in the browser (no audio files)
-- **Combos**: squish fast to build a combo and get bigger bursts and higher-pitched sounds
-- **20s Squish Rush**: see how many squishes you can do in 20 seconds
-- **Bubble wrap mode**: an endless sheet of bubble wrap, swipe across to pop loads at once
-- **17 achievements**, custom colours, and phone vibration
-- Progress saves automatically in your browser
+- **Soft-body squishies**: they dent exactly where you press, bulge out around your finger and wobble back. Drag your finger along the top to roll the dent, or use several fingers at once on a phone.
+- **21 squishies, each with its own sound**:
+  - Squeaky Bear with a real squeaky-toy "hee-hoo"
+  - Suction Octopus that goes pop-pop-pop
+  - Slow-Rise Bread with crusty crackle and a long airy rise
+  - Purr Kitty, Rawr Dino, Boing Frog and Wobble Pudding
+  - Slime, Ghost, a magical Unicorn harp, a royal fanfare Crown and more
+- **Sound that reacts to how you squish**: a live sound layer follows the physics, so fast squishes squelch harder, slow squeezes creak and jelly makes a "wub wub" wobble. No two squishes sound the same.
+- All sounds are made live in the browser with the Web Audio API (pink-noise squelches, foam crackle, rubber squeaks, water drops and a soft reverb). There are no audio files.
+- **Combos play a tune**: squish fast and each squish adds a note.
+- **3 modes**: Squish, endless Bubble Wrap (with crisp pops) and a rainbow Pop It that flips over.
+- **20s Squish Rush**, 20 achievements, custom colours, a volume slider and phone vibration.
+- Progress saves automatically in your browser.
 
 ## Controls
 
@@ -21,7 +26,9 @@ The most satisfying squishy toy on the internet.
 | --- | --- |
 | Squish | Tap or click the squishy, or press Space |
 | Deep squeeze | Hold it down |
+| Roll the dent | Hold and slide sideways |
 | Stretch | Press and drag upwards, then let go |
+| Multi-squish | Use 2+ fingers on a touch screen |
 | Combo | Squish again quickly |
 
 Single HTML file, no libraries.

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Squishy World 🍡</title>
-<meta name="description" content="The most satisfying squishy toy on the internet. Squish, stretch, pop bubble wrap and unlock 21 squishies.">
+<meta name="description" content="The most satisfying squishy toy on the internet. Squish, dent, stretch and pop 21 squishies, each with its own sound.">
 <meta name="theme-color" content="#ffd6ea">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍡</text></svg>">
 <style>
-:root{--ink:#6b3d66;--soft:#a5809f;--pink:#ff4f9e;--pink2:#ff86bf;--card:rgba(255,255,255,.78);--c:#ffc4de;--d:#e58fba;--l:#ffe9f3}
+:root{--ink:#6b3d66;--soft:#a5809f;--pink:#ff4f9e;--pink2:#ff86bf;--card:rgba(255,255,255,.78)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -22,7 +22,6 @@ button{font:inherit;color:inherit}
 @keyframes drift{to{transform:translate(6vmax,-5vmax) scale(1.15)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 
-/* header */
 .top{position:relative;z-index:3;max-width:1120px;margin:0 auto;padding:16px 16px 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .logo{font-weight:900;font-size:clamp(22px,4vw,30px);letter-spacing:-.02em;color:var(--pink);display:flex;align-items:center;gap:8px;margin:0}
 .logo span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
@@ -33,12 +32,13 @@ button{font:inherit;color:inherit}
 .stat small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .bump{animation:bump .22s ease-out}
 @keyframes bump{40%{transform:scale(1.22)}}
-.tools{display:flex;gap:6px}
+.tools{display:flex;gap:6px;align-items:center}
 .icon{width:42px;height:42px;border:0;border-radius:14px;background:var(--card);font-size:19px;cursor:pointer;box-shadow:0 6px 20px rgba(190,110,170,.14);transition:transform .15s}
 .icon:hover{transform:translateY(-2px)}.icon:active{transform:scale(.9)}.icon.off{opacity:.4;filter:grayscale(1)}
-@media(max-width:640px){.stats{order:3;width:100%;margin:0}.stat{flex:1}.tools{margin-left:auto}}
+.vol{display:flex;align-items:center;height:42px;padding:0 12px;border-radius:14px;background:var(--card);box-shadow:0 6px 20px rgba(190,110,170,.14)}
+.vol input{width:84px;accent-color:var(--pink);cursor:pointer}
+@media(max-width:640px){.stats{order:3;width:100%;margin:0}.stat{flex:1}.tools{margin-left:auto}.vol input{width:64px}}
 
-/* layout */
 .layout{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:12px 16px 8px;display:grid;gap:16px}
 @media(min-width:920px){.layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}.stagecard{position:sticky;top:12px}}
 .card{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:28px;padding:16px;box-shadow:0 14px 40px rgba(185,110,170,.16),inset 0 1px 0 #fff}
@@ -47,22 +47,19 @@ button{font:inherit;color:inherit}
 h2{margin:0;font-size:17px;font-weight:900}
 .pill{font-size:12px;font-weight:800;background:#ffe3f1;color:var(--pink);padding:3px 10px;border-radius:99px}
 .tabs{display:flex;gap:6px;background:#fbeef6;padding:5px;border-radius:18px;margin-bottom:12px}
-.tab{flex:1;border:0;background:transparent;padding:10px;border-radius:14px;font-weight:800;cursor:pointer;color:var(--soft);transition:.2s}
+.tab{flex:1;border:0;background:transparent;padding:10px 6px;border-radius:14px;font-weight:800;cursor:pointer;color:var(--soft);transition:.2s;white-space:nowrap}
 .tab.on{background:#fff;color:var(--pink);box-shadow:0 4px 14px rgba(200,100,170,.18)}
 
-/* stage */
-.stage{position:relative;height:370px;border-radius:24px;overflow:hidden;background:linear-gradient(#fffbfe,#fff3fa 62%,#ffe4f2 62.2%,#ffd9ec);display:flex;align-items:flex-end;justify-content:center;padding-bottom:70px;touch-action:none;user-select:none;-webkit-user-select:none}
-.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.35) 38px 40px);pointer-events:none}
+.stage{position:relative;height:390px;border-radius:24px;overflow:hidden;background:linear-gradient(#fffbfe,#fff3fa 78%,#ffe4f2 78.2%,#ffd9ec);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline:none;-webkit-touch-callout:none}
+.stage:focus-visible{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--pink2)}
+.stage.grab{cursor:grabbing}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.35) 38px 40px);pointer-events:none}
+#toy{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .shake{animation:shake .45s}
 @keyframes shake{15%{transform:translate(-7px,3px)}30%{transform:translate(6px,-4px)}45%{transform:translate(-5px,2px)}60%{transform:translate(4px,-2px)}80%{transform:translate(-2px,1px)}}
-.toywrap{position:relative;z-index:2;width:240px;display:flex;justify-content:center}
-.blob{position:relative;z-index:2;width:212px;height:188px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;background:radial-gradient(ellipse 26% 18% at 33% 24%,rgba(255,255,255,.95),rgba(255,255,255,0) 72%),radial-gradient(circle at 50% 30%,var(--l),var(--c) 52%,var(--d) 100%);box-shadow:inset -14px -18px 26px rgba(90,30,80,.08),inset 10px 12px 22px rgba(255,255,255,.55);transform-origin:50% 100%;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;outline:none;will-change:transform;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.blob.grab{cursor:grabbing}
-.blob:focus-visible{box-shadow:inset -14px -18px 26px rgba(90,30,80,.08),inset 10px 12px 22px rgba(255,255,255,.55),0 0 0 4px #fff,0 0 0 8px var(--pink2)}
-.face{font-size:94px;line-height:1;transform:translateY(8px);pointer-events:none;filter:drop-shadow(0 5px 6px rgba(80,20,60,.12))}
-.shadow{position:absolute;left:50%;bottom:-14px;width:190px;height:30px;margin-left:-95px;border-radius:50%;background:radial-gradient(closest-side,rgba(130,50,110,.3),rgba(130,50,110,0));z-index:1}
-.coach{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:3;background:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 6px 18px rgba(200,100,170,.2);animation:coach 1.6s ease-in-out infinite;pointer-events:none}
+.coach{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;background:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 6px 18px rgba(200,100,170,.2);animation:coach 1.6s ease-in-out infinite;pointer-events:none}
 @keyframes coach{50%{transform:translateX(-50%) translateY(-4px)}}
+.tname{position:absolute;bottom:14px;left:16px;z-index:3;font-size:12px;font-weight:900;color:var(--soft);letter-spacing:.04em;text-transform:uppercase;pointer-events:none}
 .hud{position:absolute;top:12px;z-index:4;background:#fff;border-radius:16px;padding:7px 12px;font-weight:900;box-shadow:0 6px 18px rgba(200,100,170,.18);min-width:92px;pointer-events:none}
 .hud i{display:block;height:5px;border-radius:5px;background:#ffeef6;margin-top:4px;overflow:hidden}
 .hud i b{display:block;height:100%;width:100%;border-radius:5px}
@@ -89,15 +86,19 @@ h2{margin:0;font-size:17px;font-weight:900}
 .big:hover{transform:translateY(-2px) scale(1.03)}.big:active{transform:scale(.95)}.big:disabled{opacity:.5;cursor:default;transform:none}
 .hint{text-align:center;font-size:12.5px;color:var(--soft);margin:10px 0 0;line-height:1.5}
 
-/* bubble wrap */
 .wrap{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(5px,1.4vw,10px);padding:clamp(10px,2.5vw,18px);border-radius:24px;background:linear-gradient(135deg,#e8f6ff,#f4ecff);touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:inset 0 2px 10px rgba(120,150,220,.15)}
 .bub{aspect-ratio:1;border:0;padding:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 33% 28%,#fff 0 13%,rgba(255,255,255,.35) 27%,rgba(196,228,255,.6) 62%,rgba(150,196,240,.75));box-shadow:inset -3px -4px 8px rgba(80,140,210,.25),0 3px 7px rgba(80,120,190,.2);transition:transform .12s}
 .bub:hover{transform:scale(1.07)}
-.bub:focus-visible{outline:3px solid var(--pink2)}
+.bub:focus-visible,.pi:focus-visible{outline:3px solid var(--pink2)}
 .bub.popped{cursor:default;background:radial-gradient(circle,rgba(205,225,245,.45),rgba(205,225,245,.15));box-shadow:inset 0 0 0 2px rgba(150,190,235,.35);transform:scale(.8) rotate(var(--r,0deg));animation:flat .2s ease-out}
 @keyframes flat{0%{transform:scale(1.18)}100%{transform:scale(.8) rotate(var(--r,0deg))}}
 
-/* side panels */
+.popit{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(7px,1.8vw,12px);padding:clamp(14px,3vw,22px);border-radius:36px;background:linear-gradient(180deg,#ffd0de,#ffe2c4 20%,#fff3bf 38%,#d4f5d6 56%,#cfe8ff 74%,#e6d8ff);box-shadow:0 10px 0 rgba(180,110,160,.18),inset 0 3px 0 rgba(255,255,255,.7);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .2s}
+.popit.flip{animation:flip .7s cubic-bezier(.5,0,.3,1)}
+@keyframes flip{45%{transform:perspective(800px) rotateX(90deg) scale(.92)}55%{transform:perspective(800px) rotateX(90deg) scale(.92)}}
+.pi{aspect-ratio:1;border:0;padding:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.85) 0 10%,rgba(255,255,255,0) 32%),radial-gradient(circle at 50% 55%,var(--pc) 58%,var(--pd) 100%);box-shadow:0 5px 0 var(--pd),0 7px 10px rgba(120,60,110,.18);transition:transform .1s,box-shadow .1s}
+.pi.down{transform:translateY(4px) scale(.94);background:radial-gradient(circle at 50% 70%,rgba(255,255,255,.55) 0 12%,rgba(255,255,255,0) 35%),radial-gradient(circle at 50% 40%,var(--pd) 0,var(--pc) 75%);box-shadow:inset 0 6px 9px rgba(90,30,80,.28),0 1px 0 var(--pd)}
+
 .next{background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:12px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
 .next i{flex-basis:100%;height:7px;border-radius:7px;background:#ffe9f4;overflow:hidden;margin-top:4px}
 .next i b{display:block;height:100%;background:linear-gradient(90deg,#ff86bf,#c38bff);border-radius:7px;transition:width .3s}
@@ -124,7 +125,6 @@ h2{margin:0;font-size:17px;font-weight:900}
 footer{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--soft);padding:18px 16px 30px}
 .link{border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:12px;margin-left:8px}
 
-/* effects */
 .floaty{position:fixed;z-index:60;pointer-events:none;font-weight:900;font-size:22px;color:var(--pink);white-space:nowrap;text-shadow:0 2px 0 #fff,0 0 10px #fff;animation:floaty .9s ease-out forwards}
 .floaty.huge{font-size:32px;color:#ff7a1a;animation-duration:1.4s}
 .floaty.small{font-size:14px;color:var(--soft)}
@@ -152,6 +152,7 @@ footer{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--
   </div>
   <div class="tools">
     <button id="btnSound" class="icon" aria-label="Sound on/off">🔊</button>
+    <label class="vol" title="Volume"><input type="range" id="vol" min="0" max="1" step="0.01" aria-label="Volume"></label>
     <button id="btnHaptic" class="icon" aria-label="Vibration on/off">📳</button>
   </div>
 </header>
@@ -161,27 +162,31 @@ footer{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--
     <nav class="tabs" role="tablist">
       <button class="tab on" role="tab" aria-selected="true" data-mode="squish">🍡 Squish</button>
       <button class="tab" role="tab" aria-selected="false" data-mode="wrap">🫧 Bubble Wrap</button>
+      <button class="tab" role="tab" aria-selected="false" data-mode="popit">🌈 Pop It</button>
     </nav>
 
     <div id="squishView">
-      <div class="stage" id="stage">
+      <div class="stage" id="stage" tabindex="0" role="button" aria-label="Squishy. Press to squish, hold to squeeze, drag up to stretch.">
+        <canvas id="toy"></canvas>
         <div class="hud combo" id="combo"><small>COMBO</small><span id="comboN">x2</span><i><b id="comboBar"></b></i></div>
         <div class="hud rushhud" id="rushHud" hidden><div class="r"><span class="t" id="rushTime">20.0</span><span class="sc">score <b id="rushScore">0</b></span></div><i><b id="rushBar"></b></i></div>
         <div class="countdown" id="countdown" hidden></div>
-        <div class="toywrap">
-          <div class="blob" id="blob" role="button" tabindex="0" aria-label="Squishy. Press to squish, hold to squeeze, drag up to stretch."><span class="face" id="face">🍡</span></div>
-          <div class="shadow" id="shadow"></div>
-        </div>
-        <div class="coach" id="coach">👆 tap · ✊ hold · ⬆️ drag up</div>
+        <div class="tname" id="tname"></div>
+        <div class="coach" id="coach">👆 tap · ✊ hold · ⬆️ drag up · 🖐️ multi-finger</div>
       </div>
       <p class="msg" id="msg">Give it a squish!</p>
       <div class="row"><button class="big" id="btnRush">⏱️ 20s Squish Rush</button></div>
-      <p class="hint">Hold to squeeze deeper · drag up to stretch, then let go · squish fast for combos · space bar works too</p>
+      <p class="hint">Press anywhere on it to dent it · hold to squeeze deeper · drag up to stretch, then let go · use more fingers on a phone · squish fast for combos (they play a tune!) · space bar works too</p>
     </div>
 
     <div id="wrapView" hidden>
       <div class="wrap" id="wrap"></div>
       <p class="msg" id="wrapMsg">Pop them all! Swipe across to pop loads at once.</p>
+    </div>
+
+    <div id="popitView" hidden>
+      <div class="popit" id="popit"></div>
+      <p class="msg" id="popitMsg">Press every bubble, then it flips over!</p>
     </div>
   </section>
 
@@ -210,182 +215,366 @@ footer{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--
 'use strict';
 const $ = s => document.querySelector(s);
 const pick = a => a[Math.random() * a.length | 0];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const TAU = Math.PI * 2;
 const KEY = 'squishyWorld.v2';
+const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760];
 
-/* ---------- data ---------- */
+/* ================= squishies ================= */
 const TOYS = [
-  {id:'mochi',   e:'🍡', name:'Mochi',           c:'#ffc4de', snd:'squish', k:120, d:8,   u:0,    fx:['🌸','✨']},
-  {id:'straw',   e:'🍓', name:'Strawberry',      c:'#ffb3c1', snd:'squish', k:140, d:10,  u:0,    fx:['🍓','💖']},
-  {id:'bear',    e:'🐻', name:'Bear',            c:'#ecd0b0', snd:'squish', k:110, d:9,   u:0,    fx:['🍯','🤎']},
-  {id:'pudding', e:'🍮', name:'Pudding',         c:'#ffe39e', snd:'jelly',  k:95,  d:3.2, u:0,    fx:['🍮','✨']},
-  {id:'frog',    e:'🐸', name:'Frog',            c:'#bdf0b5', snd:'boing',  k:170, d:5,   u:10,   fx:['💚','🪷']},
-  {id:'bubble',  e:'🫧', name:'Bubble',          c:'#c4eaff', snd:'pop',    k:210, d:12,  u:25,   fx:['🫧','💧']},
-  {id:'peach',   e:'🍑', name:'Peach',           c:'#ffcbb0', snd:'squish', k:120, d:9,   u:50,   fx:['🍑','💗']},
-  {id:'bread',   e:'🍞', name:'Slow-Rise Bread', c:'#f6dcaa', snd:'slow',   k:22,  d:13,  u:80,   fx:['🧈','✨']},
-  {id:'donut',   e:'🍩', name:'Donut',           c:'#f9bdd5', snd:'squish', k:130, d:9,   u:120,  fx:['🍩','🌈']},
-  {id:'octo',    e:'🐙', name:'Octopus',         c:'#e6c0ff', snd:'slime',  k:85,  d:3.5, u:170,  fx:['💜','🫧']},
-  {id:'panda',   e:'🐼', name:'Panda',           c:'#f1f1f4', snd:'squish', k:115, d:9,   u:230,  fx:['🎋','🤍']},
-  {id:'slime',   e:'🧪', name:'Slime',           c:'#b4f5c8', snd:'slime',  k:60,  d:2.6, u:300,  fx:['💚','🟢']},
-  {id:'cat',     e:'🐱', name:'Kitty',           c:'#ffd9b8', snd:'squish', k:125, d:8,   u:400,  fx:['🐾','💗']},
-  {id:'cloud',   e:'☁️', name:'Cloud',           c:'#e9f3ff', snd:'slow',   k:30,  d:12,  u:500,  fx:['☁️','💧']},
-  {id:'unicorn', e:'🦄', name:'Unicorn',         c:'#f3d1ff', snd:'chime',  k:130, d:7,   u:650,  fx:['🌈','✨']},
-  {id:'dino',    e:'🦖', name:'Dino',            c:'#c6ecb0', snd:'boing',  k:150, d:6,   u:800,  fx:['🦴','🌿']},
-  {id:'cake',    e:'🍰', name:'Cake',            c:'#fff0d6', snd:'jelly',  k:100, d:4,   u:1000, fx:['🍓','🎂']},
-  {id:'planet',  e:'🪐', name:'Planet',          c:'#d8ccff', snd:'boing',  k:140, d:5,   u:1300, fx:['⭐','🌙']},
-  {id:'ghost',   e:'👻', name:'Ghost',           c:'#f4f2ff', snd:'slime',  k:80,  d:3,   u:1700, fx:['👻','💫']},
-  {id:'star',    e:'🌟', name:'Star',            c:'#fff1a8', snd:'chime',  k:160, d:7,   u:2200, fx:['⭐','🌟']},
-  {id:'crown',   e:'👑', name:'Royal Squish',    c:'#ffe08a', snd:'chime',  k:140, d:6,   u:3000, fx:['💎','👑']},
+  {id:'mochi',   e:'🍡', name:'Mochi',           c:'#ffc4de', m:'mochi',    k:120, d:7,   u:0,    fx:['🌸','✨'], shape:'mochi'},
+  {id:'straw',   e:'🍓', name:'Juicy Strawberry',c:'#ffb3c1', m:'juicy',    k:140, d:10,  u:0,    fx:['🍓','💧'], shape:'tall'},
+  {id:'bear',    e:'🐻', name:'Squeaky Bear',    c:'#ecd0b0', m:'squeaker', k:110, d:9,   u:0,    fx:['🍯','🤎'], shape:'round'},
+  {id:'pudding', e:'🍮', name:'Wobble Pudding',  c:'#ffe39e', m:'jelly',    k:95,  d:2.6, u:0,    fx:['🍮','✨'], shape:'mochi', gloss:1.4},
+  {id:'frog',    e:'🐸', name:'Boing Frog',      c:'#bdf0b5', m:'frog',     k:170, d:5,   u:10,   fx:['💚','🪷'], shape:'loaf'},
+  {id:'bubble',  e:'🫧', name:'Soap Bubble',     c:'#c4eaff', m:'soap',     k:210, d:11,  u:25,   fx:['🫧','💧'], shape:'round', alpha:.6, sheen:1},
+  {id:'peach',   e:'🍑', name:'Fuzzy Peach',     c:'#ffcbb0', m:'fuzzy',    k:120, d:9,   u:50,   fx:['🍑','💗'], shape:'round'},
+  {id:'bread',   e:'🍞', name:'Slow-Rise Bread', c:'#f6dcaa', m:'bread',    k:20,  d:12,  u:80,   fx:['🧈','✨'], shape:'loaf'},
+  {id:'donut',   e:'🍩', name:'Sprinkle Donut',  c:'#f9bdd5', m:'donut',    k:130, d:9,   u:120,  fx:['🍩','🌈'], shape:'loaf'},
+  {id:'octo',    e:'🐙', name:'Suction Octopus', c:'#e6c0ff', m:'octo',     k:85,  d:3.5, u:170,  fx:['💜','🫧'], shape:'tall'},
+  {id:'panda',   e:'🐼', name:'Boop Panda',      c:'#f1f1f4', m:'boop',     k:115, d:9,   u:230,  fx:['🎋','🤍'], shape:'round'},
+  {id:'slime',   e:'🧪', name:'Slime',           c:'#b4f5c8', m:'slime',    k:55,  d:2.4, u:300,  fx:['💚','🟢'], shape:'puddle', alpha:.88, inner:1},
+  {id:'cat',     e:'🐱', name:'Purr Kitty',      c:'#ffd9b8', m:'cat',      k:125, d:8,   u:400,  fx:['🐾','💗'], shape:'mochi'},
+  {id:'cloud',   e:'☁️', name:'Cloud',           c:'#eef6ff', m:'cloud',    k:28,  d:11,  u:500,  fx:['☁️','💧'], shape:'cloud', float:1},
+  {id:'unicorn', e:'🦄', name:'Unicorn',         c:'#f3d1ff', m:'magic',    k:130, d:7,   u:650,  fx:['🌈','✨'], shape:'tall', rainbow:1},
+  {id:'dino',    e:'🦖', name:'Rawr Dino',       c:'#c6ecb0', m:'dino',     k:150, d:6,   u:800,  fx:['🦴','🌿'], shape:'loaf'},
+  {id:'cake',    e:'🍰', name:'Cream Cake',      c:'#fff0d6', m:'cream',    k:100, d:4,   u:1000, fx:['🍓','🎂'], shape:'loaf'},
+  {id:'planet',  e:'🪐', name:'Planet',          c:'#d8ccff', m:'space',    k:140, d:5,   u:1300, fx:['⭐','🌙'], shape:'round', ring:1, float:1},
+  {id:'ghost',   e:'👻', name:'Ghost',           c:'#f4f2ff', m:'ghost',    k:80,  d:3,   u:1700, fx:['👻','💫'], shape:'ghost', float:1, alpha:.9},
+  {id:'star',    e:'🌟', name:'Star',            c:'#fff1a8', m:'star',     k:160, d:6,   u:2200, fx:['⭐','🌟'], shape:'star'},
+  {id:'crown',   e:'👑', name:'Royal Squish',    c:'#ffe08a', m:'royal',    k:140, d:6,   u:3000, fx:['💎','👑'], shape:'mochi', gold:1},
 ];
-const WORDS = {
-  squish:['squish!','squoosh~','so soft!','pillowy!','mmm…','squeee!','smoosh!','so squishy!'],
-  jelly:['wobble wobble!','jiggly!','bloop!','wibble!','jelly time!'],
-  boing:['BOING!','boing boing!','sproing!','bouncy!','yeet!'],
-  pop:['pop!','plip!','blub!','bloop!','pop pop!'],
-  slow:['sloooow rise…','fffhhh…','so dense!','mmm bready','satisfying…'],
-  slime:['squelch!','schlorp!','goopy!','splorch!','slimy!'],
-  chime:['✨ sparkle ✨','ting!','magical!','shiny!','✧ squish ✧'],
-};
+const SHAPES = {mochi:{rx:1,ry:1}, tall:{rx:.9,ry:1.08}, round:{rx:1,ry:1.02}, loaf:{rx:1.13,ry:.86}, puddle:{rx:1.2,ry:.74}, cloud:{rx:1.1,ry:.9}, ghost:{rx:.9,ry:1.05}, star:{rx:1.05,ry:1.1}};
 const COLORS = ['auto','#ffc4de','#ffb3c1','#ffcbb0','#ffe39e','#bdf0b5','#b4f5c8','#c4eaff','#d8ccff','#e6c0ff','#f1f1f4'];
 
-/* ---------- save data ---------- */
-const DEF = {total:0,squishes:0,pops:0,bestCombo:0,rushBest:0,toy:'mochi',color:null,sound:true,haptics:true,ach:[],flags:{},colors:[],seen:[]};
+/* ================= save data ================= */
+const DEF = {total:0,squishes:0,pops:0,bestCombo:0,rushBest:0,flips:0,toy:'mochi',color:null,sound:true,vol:.8,haptics:true,ach:[],flags:{},colors:[],seen:[],tried:[]};
 let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
-for (const k of ['ach','colors','seen']) if (!Array.isArray(S[k])) S[k] = [];
+for (const k of ['ach','colors','seen','tried']) if (!Array.isArray(S[k])) S[k] = [];
 if (!S.flags || typeof S.flags !== 'object') S.flags = {};
-for (const k of ['total','squishes','pops','bestCombo','rushBest']) S[k] = +S[k] || 0;
+for (const k of ['total','squishes','pops','bestCombo','rushBest','flips']) S[k] = +S[k] || 0;
+S.vol = isNaN(+S.vol) ? .8 : clamp(+S.vol, 0, 1);
 let resetting = false, saveT = 0;
 const saveNow = () => { if (resetting) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const save = () => { clearTimeout(saveT); saveT = setTimeout(saveNow, 300); };
 addEventListener('pagehide', saveNow);
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
-
 const cur = () => TOYS.find(t => t.id === S.toy) || TOYS[0];
 const curColor = () => S.color || cur().c;
 const unlockedCount = () => TOYS.filter(t => S.total >= t.u).length;
 
-const ACH = [
-  {id:'first',  i:'👆', n:'First Squish',     d:'Squish anything',                 t:() => S.total >= 1},
-  {id:'t100',   i:'💯', n:'Centi-Squish',     d:'100 total squishes',              t:() => S.total >= 100},
-  {id:'t500',   i:'🔥', n:'Squish Addict',    d:'500 total squishes',              t:() => S.total >= 500},
-  {id:'t1000',  i:'🏆', n:'Squish Legend',    d:'1,000 total squishes',            t:() => S.total >= 1000},
-  {id:'t3000',  i:'👑', n:'Squish Royalty',   d:'3,000 total squishes',            t:() => S.total >= 3000},
-  {id:'c10',    i:'⚡', n:'Combo Starter',    d:'Hit a 10x combo',                 t:() => S.bestCombo >= 10},
-  {id:'c30',    i:'🌪️', n:'Squish Storm',     d:'Hit a 30x combo',                 t:() => S.bestCombo >= 30},
-  {id:'c75',    i:'☄️', n:'Unstoppable',      d:'Hit a 75x combo',                 t:() => S.bestCombo >= 75},
-  {id:'hold',   i:'🤲', n:'Deep Squeeze',     d:'Hold a squish for 2 seconds',     t:() => !!S.flags.hold},
-  {id:'stretch',i:'🫠', n:'Mega Stretch',     d:'Drag a squishy up really tall',   t:() => !!S.flags.stretch},
-  {id:'pop50',  i:'🫧', n:'Bubble Popper',    d:'Pop 50 bubbles',                  t:() => S.pops >= 50},
-  {id:'sheet',  i:'📦', n:'Sheet Cleared',    d:'Pop a whole sheet of bubble wrap',t:() => !!S.flags.sheet},
-  {id:'r40',    i:'⏱️', n:'Speed Squisher',   d:'Score 40+ in Squish Rush',        t:() => S.rushBest >= 40},
-  {id:'r90',    i:'🚀', n:'Turbo Thumbs',     d:'Score 90+ in Squish Rush',        t:() => S.rushBest >= 90},
-  {id:'paint',  i:'🎨', n:'Painter',          d:'Try 5 different colours',         t:() => S.colors.length >= 5},
-  {id:'coll',   i:'🧺', n:'Collector',        d:'Unlock 10 squishies',             t:() => unlockedCount() >= 10},
-  {id:'all',    i:'🌈', n:'Full Collection',  d:'Unlock every squishy',            t:() => unlockedCount() >= TOYS.length},
-];
-
-/* ---------- sound (all generated live, no audio files) ---------- */
-let ac = null, master = null, nbuf = null;
+/* ================= sound engine =================
+   Everything is synthesised live with the Web Audio API: pink-noise squelches,
+   foam crackle grains, rubber squeaks, water drops, a soft room reverb, and a
+   "live voice" that is driven by the squishy's physics every frame. */
+let ac = null, master = null, bus = null, nbuf = null, pbuf = null, cbuf = null, live = null;
+function buildGraph(ctx) {
+  ac = ctx;
+  master = ac.createGain(); master.gain.value = S.sound ? S.vol : 0;
+  const comp = ac.createDynamicsCompressor();
+  comp.threshold.value = -16; comp.knee.value = 12; comp.ratio.value = 4; comp.attack.value = .003; comp.release.value = .2;
+  const warm = ac.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 9500; warm.Q.value = .5;
+  master.connect(warm); warm.connect(comp); comp.connect(ac.destination);
+  bus = ac.createGain(); bus.gain.value = 1.5; bus.connect(master);
+  const verb = ac.createConvolver(), vlp = ac.createBiquadFilter(), vg = ac.createGain();
+  verb.buffer = irBuf(1.3, 3); vlp.type = 'lowpass'; vlp.frequency.value = 3800; vg.gain.value = .22;
+  bus.connect(verb); verb.connect(vlp); vlp.connect(vg); vg.connect(master);
+  nbuf = whiteBuf(2); pbuf = pinkBuf(3); cbuf = crackBuf(2);
+  makeLive();
+}
 function A() {
   if (!S.sound) return null;
   if (!ac) {
     const C = window.AudioContext || window.webkitAudioContext;
     if (!C) return null;
-    ac = new C();
-    master = ac.createGain(); master.gain.value = .55;
-    const comp = ac.createDynamicsCompressor();
-    master.connect(comp); comp.connect(ac.destination);
-    nbuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
-    const ch = nbuf.getChannelData(0);
-    for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    try { buildGraph(new C({latencyHint: 'interactive'})); } catch (e) { return null; }
   }
   if (ac.state === 'suspended') ac.resume();
   return ac;
 }
-function env(t, vol, dur, att = .006) {
-  const g = ac.createGain();
-  g.gain.setValueAtTime(.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol, t + att);
-  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  g.connect(master); return g;
+function whiteBuf(sec) {
+  const n = ac.sampleRate * sec | 0, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  return b;
 }
-function noise(dur, type, f0, f1, q, vol, dl = 0) {
-  const t = ac.currentTime + dl, s = ac.createBufferSource(), f = ac.createBiquadFilter();
-  s.buffer = nbuf; s.loop = true; f.type = type; f.Q.value = q;
-  f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
-  s.connect(f); f.connect(env(t, vol, dur));
-  s.start(t, Math.random() * .5); s.stop(t + dur + .05);
+function pinkBuf(sec) {
+  const n = ac.sampleRate * sec | 0, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, mx = 0;
+  for (let i = 0; i < n; i++) {
+    const w = Math.random() * 2 - 1;
+    b0 = .99886 * b0 + w * .0555179; b1 = .99332 * b1 + w * .0750759; b2 = .969 * b2 + w * .153852;
+    b3 = .8665 * b3 + w * .3104856; b4 = .55 * b4 + w * .5329522; b5 = -.7616 * b5 - w * .016898;
+    const o = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * .5362; b6 = w * .115926;
+    d[i] = o; if (Math.abs(o) > mx) mx = Math.abs(o);
+  }
+  for (let i = 0; i < n; i++) d[i] /= mx;
+  return b;
 }
-function tone(type, f0, f1, dur, vol, dl = 0) {
-  const t = ac.currentTime + dl, o = ac.createOscillator();
-  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-  o.connect(env(t, vol, dur)); o.start(t); o.stop(t + dur + .05);
+function crackBuf(sec) { // sparse decaying grains = foam / crust crackle
+  const n = ac.sampleRate * sec | 0, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  let i = 0, mx = 0;
+  while (i < n) {
+    i += 20 + (Math.random() * Math.random() * 700 | 0);
+    const a = (.25 + Math.random() * .75) * (Math.random() < .5 ? -1 : 1), len = 3 + (Math.random() * 24 | 0);
+    for (let j = 0; j < len && i + j < n; j++) d[i + j] += a * Math.exp(-j * 4 / len) * (Math.random() * 2 - 1);
+  }
+  for (let j = 0; j < n; j++) mx = Math.max(mx, Math.abs(d[j]));
+  for (let j = 0; j < n; j++) d[j] /= mx || 1;
+  return b;
 }
-function wob(f0, f1, dur, rate, depth, vol, dl = 0) {
-  const t = ac.currentTime + dl, o = ac.createOscillator(), l = ac.createOscillator(), lg = ac.createGain();
-  o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-  l.frequency.value = rate; lg.gain.setValueAtTime(depth, t); lg.gain.linearRampToValueAtTime(0, t + dur);
-  l.connect(lg); lg.connect(o.frequency); o.connect(env(t, vol, dur));
-  o.start(t); l.start(t); o.stop(t + dur + .05); l.stop(t + dur + .05);
+function irBuf(dur, decay) {
+  const n = ac.sampleRate * dur | 0, b = ac.createBuffer(2, n, ac.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, decay); }
+  return b;
 }
-function boing(p, vol) {
-  const t = ac.currentTime, o = ac.createOscillator(), l = ac.createOscillator(), lg = ac.createGain();
-  o.type = 'sine';
-  o.frequency.setValueAtTime(110 * p, t);
-  o.frequency.exponentialRampToValueAtTime(420 * p, t + .07);
-  o.frequency.exponentialRampToValueAtTime(190 * p, t + .5);
-  l.frequency.value = 16; lg.gain.setValueAtTime(45 * p, t); lg.gain.linearRampToValueAtTime(0, t + .5);
-  l.connect(lg); lg.connect(o.frequency); o.connect(env(t, vol, .55));
-  o.start(t); l.start(t); o.stop(t + .6); l.stop(t + .6);
+// building blocks
+function E(t, vol, att, dur, dest, sus) {
+  const g = ac.createGain(), G = g.gain; vol = Math.max(vol, .0002);
+  G.setValueAtTime(.0001, t);
+  if (sus) { G.linearRampToValueAtTime(vol, t + att); G.setValueAtTime(vol, t + Math.max(att, dur * .45)); G.exponentialRampToValueAtTime(.0001, t + Math.max(dur, att + .01)); }
+  else { G.exponentialRampToValueAtTime(vol, t + att); G.exponentialRampToValueAtTime(.0001, t + att + dur); }
+  g.connect(dest); return g;
 }
-const SFX = {
-  press(type, p) {
-    if (!A()) return;
-    switch (type) {
-      case 'pop':   tone('sine', 700*p, 260*p, .07, .4); noise(.04, 'highpass', 4000, 2000, .7, .25); break;
-      case 'boing': noise(.12, 'lowpass', 1600*p, 300, 1, .35); tone('sine', 180*p, 90*p, .12, .35); break;
-      case 'jelly': noise(.16, 'lowpass', 1100*p, 220, 2, .35); tone('sine', 240*p, 120*p, .2, .3); break;
-      case 'slow':  noise(.38, 'lowpass', 800*p, 140, 1, .4); tone('sine', 120*p, 70*p, .3, .22); break;
-      case 'slime': noise(.11, 'bandpass', 380*p, 1500*p, 5, .6); noise(.14, 'bandpass', 1200*p, 320*p, 5, .45, .07); tone('sine', 160*p, 90*p, .15, .2); break;
-      case 'chime': noise(.14, 'lowpass', 1500*p, 260, 1, .3); tone('sine', 200*p, 110*p, .14, .28); [1318,1661,1976].forEach((f, i) => tone('triangle', f*p, f*p, .25, .07, .04*i)); break;
-      default:      noise(.18, 'lowpass', 1900*p, 260, 1.2, .42); tone('sine', 210*p, 85*p, .16, .32); if (Math.random() < .18) tone('sine', 1150*p, 1500*p, .07, .05, .05);
+function N(buf, t, dur, rate = 1) {
+  const s = ac.createBufferSource(); s.buffer = buf; s.loop = true; s.playbackRate.value = rate;
+  s.start(t, Math.random() * buf.duration * .9); s.stop(t + dur + .15); return s;
+}
+function O(type, f0, f1, t, dur) {
+  const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t);
+  if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  o.start(t); o.stop(t + dur + .15); return o;
+}
+function F(type, f0, f1, q, t, dur) {
+  const f = ac.createBiquadFilter(); f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t);
+  if (f1 && f1 !== f0) f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  return f;
+}
+function AM(t, dur, rate, depth, type = 'sine') { // a gain node that wobbles in volume
+  const g = ac.createGain(); g.gain.value = 1 - depth / 2;
+  const l = O(type, rate, rate, t, dur), lg = ac.createGain(); lg.gain.value = depth / 2;
+  l.connect(lg); lg.connect(g.gain); return g;
+}
+function dest(pan = 0, vol = 1) {
+  const g = ac.createGain(); g.gain.value = vol;
+  if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); p.connect(bus); }
+  else g.connect(bus);
+  return g;
+}
+const L = {
+  thump(t, d, f, vol, dur) { O('sine', f, f * .5, t, dur).connect(E(t, vol, .003, dur, d)); O('triangle', f * 1.98, f * .9, t, dur * .5).connect(E(t, vol * .18, .002, dur * .5, d)); },
+  squelch(t, d, f0, f1, q, vol, dur, gurgle = 0) {
+    const s = N(pbuf, t, dur, rnd(.9, 1.1)), f = F('bandpass', f0, f1, q, t, dur), f2 = F('bandpass', f0 * 2.4, f1 * 2.2, q * 1.4, t, dur);
+    const g = E(t, vol * (1 + q * .35), .006, dur, d), g2 = E(t, vol * .35 * (1 + q * .35), .008, dur * .8, d);
+    s.connect(f); s.connect(f2); f2.connect(g2);
+    if (gurgle > 0) { const am = AM(t, dur, rnd(18, 42), gurgle, 'square'); f.connect(am); am.connect(g); } else f.connect(g);
+  },
+  foam(t, d, vol, dur, hp = 3000, slow) { const s = N(cbuf, t, dur, rnd(.75, 1.25)), f = F('highpass', hp, hp, .7, t, dur); s.connect(f); f.connect(E(t, vol, slow ? .08 : .004, dur, d, slow)); },
+  hiss(t, d, f0, f1, vol, dur, att) { const s = N(pbuf, t, dur), f = F('bandpass', f0, f1, .9, t, dur); s.connect(f); f.connect(E(t, vol, att, dur, d, true)); },
+  fabric(t, d, vol, dur, lp = 1100) { const s = N(pbuf, t, dur), f = F('lowpass', lp, lp * .35, .7, t, dur), h = F('highpass', 120, 120, .5, t, dur); s.connect(f); f.connect(h); h.connect(E(t, vol, .01, dur, d)); },
+  squeak(t, d, f0, f1, dur, vol, toy) {
+    const o = O(toy ? 'square' : 'triangle', f0, f1, t, dur), v = O('sine', toy ? 38 : 28, toy ? 30 : 24, t, dur), vg = ac.createGain();
+    vg.gain.value = f0 * .025; v.connect(vg); vg.connect(o.frequency);
+    const bp = F('bandpass', f0 * 1.6, f1 * 1.6, toy ? 3 : 1.5, t, dur), lp = F('lowpass', 3500, 3500, .5, t, dur);
+    o.connect(bp); bp.connect(lp); lp.connect(E(t, vol, toy ? .015 : .01, dur, d, true));
+    if (toy) { const s = N(pbuf, t, dur), f = F('bandpass', f0 * 2, f1 * 2, 2, t, dur); s.connect(f); f.connect(E(t, vol * .5, .01, dur, d, true)); }
+  },
+  drop(t, d, f, vol) { O('sine', f * .55, f * 1.9, t, .06).connect(E(t, vol, .002, .08, d)); },
+  suck(t, d, p, vol) {
+    O('sine', 260 * p, 1100 * p, t, .05).connect(E(t, vol, .002, .06, d));
+    const s = N(nbuf, t, .02), f = F('bandpass', 1800 * p, 900 * p, 3, t, .02); s.connect(f); f.connect(E(t, vol * .5, .001, .02, d));
+  },
+  pop(t, d, size, vol) {
+    const s = N(nbuf, t, .01), hp = F('highpass', 1500, 1500, .7, t, .01); s.connect(hp); hp.connect(E(t, vol, .0005, .006, d));
+    const s2 = N(nbuf, t, .04), bp = F('bandpass', 1700 / size, 1100 / size, 4, t, .04); s2.connect(bp); bp.connect(E(t, vol * 1.4, .001, .035, d));
+    O('sine', 2600 / size, 1900 / size, t, .03).connect(E(t, vol * .12, .001, .03, d));
+    O('sine', 190 / size, 90 / size, t, .05).connect(E(t, vol * .45, .002, .05, d));
+  },
+  boing(t, d, p, vol) {
+    const o = ac.createOscillator(), l = ac.createOscillator(), lg = ac.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(110 * p, t); o.frequency.exponentialRampToValueAtTime(420 * p, t + .06); o.frequency.exponentialRampToValueAtTime(180 * p, t + .5);
+    l.frequency.value = 16; lg.gain.setValueAtTime(45 * p, t); lg.gain.linearRampToValueAtTime(0, t + .5);
+    l.connect(lg); lg.connect(o.frequency); o.connect(E(t, vol, .004, .55, d));
+    o.start(t); l.start(t); o.stop(t + .65); l.stop(t + .65);
+  },
+  wobble(t, d, f0, f1, dur, rate, depth, vol) {
+    const o = O('sine', f0, f1, t, dur), l = O('sine', rate, rate * .7, t, dur), lg = ac.createGain();
+    lg.gain.setValueAtTime(depth, t); lg.gain.linearRampToValueAtTime(0, t + dur);
+    l.connect(lg); lg.connect(o.frequency); o.connect(E(t, vol, .01, dur, d));
+  },
+  ribbit(t, d, p, vol) {
+    for (const k of [0, .1]) {
+      const o = O('sawtooth', (k ? 300 : 270) * p, (k ? 250 : 230) * p, t + k, .075), f = F('bandpass', 1000 * p, 800 * p, 2.2, t + k, .075), am = AM(t + k, .075, 52, .9, 'square');
+      o.connect(f); f.connect(am); am.connect(E(t + k, vol, .006, .075, d, true));
     }
   },
-  release(type, p, stretch) {
-    if (!A()) return;
-    if (stretch > .2) boing(p * (1.1 - stretch * .5), .2 + stretch * .3);
-    switch (type) {
-      case 'pop':   tone('sine', 500*p, 900*p, .06, .12); break;
-      case 'boing': boing(p, .26); break;
-      case 'jelly': wob(230*p, 170*p, .5, 12, 35*p, .16); break;
-      case 'slow':  noise(1.3, 'lowpass', 140, 650, .8, .07); break;
-      case 'slime': noise(.16, 'bandpass', 1300*p, 400*p, 6, .35); tone('sine', 900*p, 300*p, .05, .1, .12); break;
-      case 'chime': [1047,1319,1568].forEach((f, i) => tone('triangle', f*p, f*p, .3, .08, .05*i)); break;
-      default:      noise(.14, 'bandpass', 420, 1300, 1.2, .12);
-    }
+  growl(t, d, p, vol, dur) { const o = O('sawtooth', 78 * p, 58 * p, t, dur), f = F('lowpass', 650, 380, 2, t, dur), am = AM(t, dur, 27, .7); o.connect(f); f.connect(am); am.connect(E(t, vol, .02, dur, d, true)); },
+  purr(t, d, vol, dur) {
+    const am = AM(t, dur, 24, .9), g = E(t, vol, .04, dur, d, true); am.connect(g);
+    const s = N(pbuf, t, dur), f = F('lowpass', 380, 300, 1, t, dur); s.connect(f); f.connect(am);
+    const o = O('sine', 52, 48, t, dur), og = ac.createGain(); og.gain.value = .8; o.connect(og); og.connect(am);
   },
-  click()  { if (A()) tone('triangle', 1300, 950, .045, .1); },
-  pop(p)   { if (!A()) return; tone('sine', 880*p, 240*p, .06, .38); noise(.035, 'highpass', 5000, 2500, .7, .3); },
-  fanfare(){ if (!A()) return; [523,659,784,1047].forEach((f, i) => tone('triangle', f, f, .28, .16, i*.08)); tone('sine', 1568, 1568, .5, .06, .32); },
-  unlock() { if (!A()) return; [1047,1319,1568,2093,2637].forEach((f, i) => tone('sine', f, f, .22, .08, i*.05)); },
-  combo()  { if (!A()) return; tone('sawtooth', 300, 1200, .35, .05); [660,880,1100].forEach((f, i) => tone('triangle', f, f, .18, .12, .08 + i*.06)); },
-  beep(hi) { if (A()) tone('triangle', hi ? 1046 : 660, hi ? 1046 : 660, hi ? .35 : .15, .18); },
-  crinkle(){ if (!A()) return; for (let i = 0; i < 9; i++) noise(.03 + Math.random()*.03, 'highpass', 3000 + Math.random()*3000, 2000, 1, .12, i*.04 + Math.random()*.03); },
-  locked() { if (A()) tone('square', 220, 160, .12, .05); },
+  mew(t, d, p, vol) {
+    const dur = .32, o = ac.createOscillator(); o.type = 'triangle';
+    o.frequency.setValueAtTime(520 * p, t); o.frequency.linearRampToValueAtTime(880 * p, t + .09); o.frequency.linearRampToValueAtTime(600 * p, t + dur);
+    o.start(t); o.stop(t + dur + .1);
+    const bp = F('bandpass', 1500, 1200, 1.3, t, dur); o.connect(bp); bp.connect(E(t, vol, .03, dur, d, true)); o.connect(E(t, vol * .35, .03, dur, d, true));
+  },
+  boop(t, d, p, vol) { O('sine', 760 * p, 470 * p, t, .1).connect(E(t, vol, .003, .1, d)); L.click(t, d, vol * .3, 2500); },
+  whoo(t, d, p, vol) {
+    const dur = .95, o = ac.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(300 * p, t); o.frequency.linearRampToValueAtTime(430 * p, t + .35); o.frequency.linearRampToValueAtTime(280 * p, t + dur);
+    o.start(t); o.stop(t + dur + .1);
+    const v = O('sine', 5.5, 5.5, t, dur), vg = ac.createGain(); vg.gain.value = 9 * p; v.connect(vg); vg.connect(o.frequency);
+    o.connect(E(t, vol, .15, dur, d, true));
+    const s = N(pbuf, t, dur), f = F('bandpass', 900 * p, 700 * p, 2.5, t, dur); s.connect(f); f.connect(E(t, vol * .9, .12, dur, d, true));
+  },
+  zap(t, d, p, vol) { const o = O('sawtooth', 1100 * p, 140 * p, t, .16), f = F('lowpass', 2400, 600, 1, t, .16); o.connect(f); f.connect(E(t, vol, .003, .16, d)); },
+  ping(t, d, f, vol, dur = .3) { O('sine', f, f, t, dur).connect(E(t, vol, .002, dur, d)); O('sine', f * 2.76, f * 2.76, t, dur * .35).connect(E(t, vol * .25, .002, dur * .35, d)); },
+  pluck(t, d, f, vol) {
+    O('sine', f, f, t, .7).connect(E(t, vol, .002, .7, d));
+    O('sine', f * 3.01, f * 3.01, t, .12).connect(E(t, vol * .12, .002, .12, d));
+    L.click(t, d, vol * .25, 3000);
+  },
+  click(t, d, vol, hp = 3000) { const s = N(nbuf, t, .01), f = F('highpass', hp, hp, .7, t, .01); s.connect(f); f.connect(E(t, vol, .0005, .005, d)); },
+  sparkle(t, d, p, n, vol) { for (let i = 0; i < n; i++) L.ping(t + i * .055 + Math.random() * .02, d, PENTA[5 + (Math.random() * 5 | 0)] * p * (Math.random() < .3 ? 2 : 1), vol, .35); },
+  harp(t, d, p, vol) { for (let i = 0; i < 7; i++) L.pluck(t + i * .045, d, PENTA[i + 2] * p * .5, vol * (1 - i * .06)); },
+  bell(t, d, f, vol) { [[1, 1], [2.01, .6], [2.76, .45], [4.07, .3], [5.43, .2]].forEach(([r, a]) => O('sine', f * r, f * r, t, 1.6 / Math.sqrt(r)).connect(E(t, vol * a, .003, 1.6 / Math.sqrt(r), d))); },
+  fanfare(t, d, p, vol) { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => O('triangle', f * p, f * p, t + i * .075, .25).connect(E(t + i * .075, vol, .005, .25, d))); },
+  rubber(t, d, vol, dur) {
+    const s = N(pbuf, t, dur), f = F('bandpass', 700, 260, 5, t, dur); s.connect(f); f.connect(E(t, vol * 2, .008, dur, d));
+    const o = O('sawtooth', 150, 95, t, dur), lp = F('lowpass', 700, 500, 1, t, dur); o.connect(lp); lp.connect(E(t, vol * .25, .005, dur * .8, d));
+  },
+  sprinkles(t, d, p, vol) { for (let i = 0; i < 7; i++) { const tt = t + Math.random() * .22, s = N(nbuf, tt, .02), fq = rnd(4500, 9000) * p, f = F('bandpass', fq, fq, 12, tt, .02); s.connect(f); f.connect(E(tt, vol, .0008, .025, d)); } },
+};
+
+/* each squishy's own sound: press(), release(), and live = [wetNoise, noiseFreq, wobbleTone, toneFreq, creak] */
+const MATS = {
+  mochi:   {vol:1, live:[.10, 900, 0, 200, .05], words:['squish!','squoosh~','so soft!','mochi-licious','pillowy!','smoosh!'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,120*p,.55,.13); L.squelch(t,d,1500*p,420*p,1.6,.5,.17,.15); L.foam(t,d,.08,.14,3500); if (Math.random() < .25) L.squeak(t+.03,d,950*p,1250*p,.07,.05); },
+            release(c){ const {t,d,p} = c; L.hiss(t,d,380,1300,.1,.24,.02); L.thump(t+.015,d,170*p,.14,.08); }},
+  juicy:   {vol:1.25, live:[.16, 1300, 0, 200, 0], words:['juicy!','squirt!','splorch!','so fresh!','drip drip!'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,130*p,.45,.11); L.squelch(t,d,1800*p,600*p,2.2,.45,.15,.55); L.foam(t,d,.16,.12,4200); },
+            release(c){ const {t,d,p} = c; L.drop(t+.01,d,520*p,.28); if (Math.random() < .6) L.drop(t+.08,d,rnd(620,820)*p,.15); L.hiss(t,d,800,1800,.04,.15,.01); }},
+  squeaker:{vol:1.25, live:[.04, 600, 0, 200, 0], words:['squeak!','eeee!','hee-hoo!','squeaky!','beep!'],
+            press(c){ const {t,d,p} = c; L.fabric(t,d,.45,.12); L.thump(t,d,95*p,.4,.12); L.squeak(t+.01,d,780*p,1180*p,.16,.22,true); },
+            release(c){ const {t,d,p} = c; L.squeak(t,d,1150*p,720*p,.12,.25,true); L.fabric(t,d,.15,.18); }},
+  jelly:   {vol:1, live:[.07, 500, .22, 150, 0], words:['wobble wobble!','jiggly!','bloop!','wibble!','jelly time!'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,100*p,.5,.15); L.squelch(t,d,900*p,260*p,2.4,.4,.2,.35); },
+            release(c){ const {t,d,p} = c; L.wobble(t,d,170*p,135*p,.6,8,22*p,.14); L.drop(t+.03,d,380*p,.12); }},
+  frog:    {vol:0.85, live:[.05, 800, .06, 220, .06], words:['ribbit!','BOING!','sproing!','bouncy!','croak!'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,140*p,.5,.1); L.rubber(t,d,.3,.12); },
+            release(c){ const {t,d,p} = c; L.boing(t,d,p,.25); if (Math.random() < .55) L.ribbit(t+.12,d,p,.2); }},
+  soap:    {vol:1.7, live:[.04, 2200, 0, 300, 0], words:['plip!','bloop!','pop!','bubbly!','blub!'],
+            press(c){ const {t,d,p} = c; L.drop(t,d,420*p,.3); L.hiss(t,d,2500,1200,.05,.12,.005); },
+            release(c){ const {t,d,p} = c; L.pop(t,d,1/p,.5); L.sparkle(t+.04,d,p*1.2,3,.04); }},
+  fuzzy:   {vol:1.1, live:[.05, 1600, 0, 200, 0], words:['so fuzzy!','velvety…','fwump!','peachy!','soft soft!'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,110*p,.45,.14); L.fabric(t,d,.4,.18,2600); L.foam(t,d,.06,.2,6000); },
+            release(c){ L.hiss(c.t,c.d,600,1800,.08,.3,.03); }},
+  bread:   {vol:0.9, live:[.06, 450, 0, 200, 0], words:['sloooow rise…','crunchy crust!','fffhhh…','so dense!','mmm bready'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,80*p,.55,.18); L.foam(t,d,.35,.35,1800); L.squelch(t,d,700*p,180*p,1,.35,.35,0); },
+            release(c){ const {t,d} = c; L.hiss(t,d,160,700,.1,1.6,.25); L.foam(t+.1,d,.1,1.4,2600,true); }},
+  donut:   {vol:1.05, live:[.08, 1000, 0, 200, .03], words:['sprinkles!','sweet squish!','donut worry!','sugary!','nom!'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,115*p,.5,.13); L.squelch(t,d,1300*p,380*p,1.5,.4,.16,.2); L.foam(t,d,.1,.12,4000); },
+            release(c){ const {t,d,p} = c; L.sprinkles(t,d,p,.12); L.drop(t+.02,d,450*p,.12); }},
+  octo:    {vol:1.2, live:[.12, 700, .05, 180, .04], words:['schlurp!','pop pop pop!','suction!','squelch!','sticky!'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,100*p,.45,.13); L.squelch(t,d,1100*p,300*p,3,.4,.16,.5); },
+            release(c){ const {t,d,p} = c; const n = 3 + (Math.random() * 3 | 0); for (let i = 0; i < n; i++) L.suck(t + i * rnd(.045,.075), d, (1 - i * .08) * p, .3 - i * .03); }},
+  boop:    {vol:1.1, live:[.04, 700, 0, 200, 0], words:['boop!','boop boop!','nose boop!','squish!','bamboo~'],
+            press(c){ const {t,d,p} = c; L.fabric(t,d,.35,.12); L.thump(t,d,105*p,.45,.12); L.boop(t+.005,d,p,.25); },
+            release(c){ L.hiss(c.t,c.d,400,1000,.06,.18,.02); }},
+  slime:   {vol:1, live:[.26, 600, .03, 120, .03], words:['squelch!','schlorp!','goopy!','splorch!','slimy!'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,85*p,.5,.16); L.squelch(t,d,700*p,200*p,3.5,.5,.2,.8); L.squelch(t+.06,d,1600*p,500*p,4,.22,.15,.7); },
+            release(c){ const {t,d,p} = c; L.squelch(t,d,300*p,1200*p,4,.35,.22,.9); for (let i = 0; i < 3; i++) L.drop(t + .08 + i * .05 + Math.random() * .03, d, rnd(300,550) * p, .12); }},
+  cat:     {vol:0.95, live:[.04, 700, 0, 200, 0], words:['purrr…','mew!','meow~','so fluffy!','purr purr'],
+            press(c){ const {t,d,p} = c; L.fabric(t,d,.35,.14); L.thump(t,d,100*p,.35,.12); L.purr(t,d,.28,.5); },
+            release(c){ const {t,d,p} = c; if (Math.random() < .5) L.mew(t+.02,d,p,.2); else L.hiss(t,d,500,1200,.06,.2,.02); }},
+  cloud:   {vol:1.3, live:[.07, 500, 0, 200, 0], words:['fwoomp!','so fluffy…','floaty~','poof!','airy!'],
+            press(c){ const {t,d,p} = c; L.hiss(t,d,900,250,.45,.35,.02); L.thump(t,d,70*p,.3,.2); },
+            release(c){ const {t,d,p} = c; L.hiss(t,d,200,900,.16,1.1,.15); L.ping(t+.25,d,PENTA[7]*p,.025,.6); }},
+  magic:   {vol:1.2, live:[.06, 1100, 0, 200, .02], words:['✨ magic ✨','sparkly!','ting!','rainbow!','so magical!'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,120*p,.45,.12); L.squelch(t,d,1400*p,400*p,1.6,.3,.15,.1); L.sparkle(t+.02,d,p,2,.05); },
+            release(c){ L.harp(c.t,c.d,c.p,.08); }},
+  dino:    {vol:0.7, live:[.06, 600, 0, 200, .05], words:['RAWR!','stomp!','BOING!','rawr~','dino squish!'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,70*p,.65,.2); L.growl(t,d,p,.25,.28); },
+            release(c){ L.boing(c.t,c.d,c.p*.75,.22); }},
+  cream:   {vol:1.25, live:[.08, 800, 0, 200, 0], words:['creamy!','soft cake!','squish!','mmm cream','fluffy!'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,100*p,.42,.13); L.squelch(t,d,1000*p,300*p,1.3,.4,.2,.3); L.foam(t,d,.07,.25,5000); },
+            release(c){ const {t,d,p} = c; L.drop(t,d,330*p,.18); L.hiss(t,d,500,1400,.05,.2,.02); }},
+  space:   {vol:1, live:[.04, 900, .08, 110, 0], words:['wub wub!','zoooom!','cosmic!','spacey!','to the moon!'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,90*p,.5,.15); L.zap(t,d,p,.1); },
+            release(c){ const {t,d,p} = c; L.wobble(t,d,110*p,220*p,.7,6,40*p,.16); L.sparkle(t+.1,d,p*.8,3,.04); }},
+  ghost:   {vol:0.95, live:[.05, 1200, 0, 200, 0], words:['boo!','wooo~','spooky squish!','oooOOOoo','ghostly!'],
+            press(c){ const {t,d,p} = c; L.hiss(t,d,1400,500,.25,.2,.01); L.thump(t,d,90*p,.3,.14); },
+            release(c){ L.whoo(c.t,c.d,c.p,.14); }},
+  star:    {vol:1.3, live:[.05, 1400, 0, 200, 0], words:['twinkle!','✧ ting ✧','shiny!','stellar!','sparkle!'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,130*p,.45,.1); L.squelch(t,d,1800*p,600*p,1.5,.3,.12,.1); L.ping(t,d,2600*p,.06); },
+            release(c){ L.sparkle(c.t,c.d,c.p*1.1,5,.06); }},
+  royal:   {vol:0.95, live:[.07, 900, 0, 200, .02], words:['royal squish!','👑 fancy 👑','majestic!','bling!','your majesty!'],
+            press(c){ const {t,d,p} = c; L.thump(t,d,110*p,.5,.14); L.squelch(t,d,1200*p,350*p,1.5,.35,.16,.15); L.bell(t+.01,d,130.8*p,.09); },
+            release(c){ const {t,d,p} = c; L.fanfare(t,d,p,.07); L.sparkle(t+.28,d,p,4,.04); }},
+};
+const mat = () => MATS[cur().m] || MATS.mochi;
+
+function makeLive() {
+  live = {};
+  const n = ac.createBufferSource(); n.buffer = pbuf; n.loop = true; n.start();
+  live.bp = ac.createBiquadFilter(); live.bp.type = 'bandpass'; live.bp.Q.value = 2.5; live.bp.frequency.value = 800;
+  live.gN = ac.createGain(); live.gN.gain.value = 0; n.connect(live.bp); live.bp.connect(live.gN); live.gN.connect(bus);
+  live.o = ac.createOscillator(); live.o.type = 'sine'; live.o.frequency.value = 200; live.o.start();
+  live.gO = ac.createGain(); live.gO.gain.value = 0; live.o.connect(live.gO); live.gO.connect(bus);
+  live.cr = ac.createOscillator(); live.cr.type = 'sawtooth'; live.cr.frequency.value = 300; live.cr.start();
+  live.crf = ac.createBiquadFilter(); live.crf.type = 'bandpass'; live.crf.Q.value = 4; live.crf.frequency.value = 1200;
+  live.gC = ac.createGain(); live.gC.gain.value = 0; live.cr.connect(live.crf); live.crf.connect(live.gC); live.gC.connect(bus);
+}
+let dentE = 0;
+function updateLive() {
+  if (!live || !ac || ac.state !== 'running') return;
+  const [lw, lf, lt, tf, lc] = mat().live, t = ac.currentTime;
+  const sp = Math.min(1, Math.abs(P.v) / 6), de = Math.min(1, dentE / 120), e = Math.max(sp, de * .8);
+  live.gN.gain.setTargetAtTime(lw * e * e * 1.6, t, .02);
+  live.bp.frequency.setTargetAtTime(lf * (1 + .6 * P.s) * (.8 + .4 * e), t, .02);
+  live.gO.gain.setTargetAtTime(lt * Math.min(1, Math.abs(P.v) / 4), t, .015);
+  live.o.frequency.setTargetAtTime(Math.max(40, tf * (1 + .35 * P.s)), t, .01);
+  const st = Math.max(0, -P.s);
+  live.gC.gain.setTargetAtTime(P.on && st > .05 ? lc * Math.min(1, Math.abs(P.v) / 2 + .15) * st : 0, t, .03);
+  live.cr.frequency.setTargetAtTime(180 + st * 700, t, .03);
+}
+function play(kind, x, o = {}) {
+  if (!A()) return;
+  const m = mat(), t = ac.currentTime + .005;
+  const pan = SW ? clamp((x / SW * 2 - 1) * .7, -.7, .7) : 0;
+  const c = {t, d: dest(pan, m.vol || 1), p: o.p || 1, stretch: o.stretch || 0};
+  try { m[kind](c); if (kind === 'release' && c.stretch > .2) L.boing(t, c.d, c.p * (1.1 - c.stretch * .5), .18 + c.stretch * .3); } catch (e) {}
+}
+const UI = {
+  go(fn) { if (!A()) return; try { fn(ac.currentTime + .005, dest(0, 1)); } catch (e) {} },
+  click() { this.go((t, d) => { L.click(t, d, .12, 2500); L.ping(t, d, 1800, .035, .08); }); },
+  unlock() { this.go((t, d) => [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => L.ping(t + i * .05, d, f, .07, .3))); },
+  fanfare() { this.go((t, d) => { L.fanfare(t, d, 1, .14); L.bell(t + .3, d, 1046.5, .05); }); },
+  combo() { this.go((t, d) => { L.zap(t, d, 1.6, .05); [659.25, 880, 1174.66, 1567.98].forEach((f, i) => L.pluck(t + .05 + i * .05, d, f, .1)); }); },
+  beep(hi) { this.go((t, d) => L.pluck(t, d, hi ? 1046.5 : 659.25, hi ? .25 : .18)); },
+  locked() { this.go((t, d) => { L.thump(t, d, 180, .25, .08); L.thump(t + .09, d, 140, .2, .1); }); },
+  pop(x) { this.go((t) => { const sz = rnd(.8, 1.3), d = dest(clamp((x / innerWidth * 2 - 1) * .6, -.6, .6), 1); L.pop(t, d, sz, .55); if (Math.random() < .12) L.pop(t + .018, d, sz * 1.2, .25); }); },
+  crinkle() { this.go((t, d) => { L.foam(t, d, .5, .5, 2800); L.foam(t + .15, d, .3, .4, 4200); }); },
+  bloop(x) { this.go((t) => { const d = dest(clamp((x / innerWidth * 2 - 1) * .6, -.6, .6), 1), p = rnd(.85, 1.2); L.suck(t, d, p, .4); L.thump(t, d, 150 * p, .22, .05); L.click(t, d, .08, 3000); }); },
+  flip() { this.go((t, d) => { L.hiss(t, d, 800, 2500, .14, .45, .05); L.thump(t + .32, d, 90, .5, .16); L.sparkle(t + .36, d, 1, 4, .05); }); },
+  combonote(n, x) { this.go((t) => { const i = (n - 2) % PENTA.length; L.pluck(t + .01, dest(clamp((x / (SW || 1) * 2 - 1) * .5, -.5, .5), 1), PENTA[i] * (Math.floor((n - 2) / PENTA.length) % 2 ? 1.5 : 1), .07); }); },
 };
 const buzz = ms => { if (S.haptics && navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } };
 
-/* ---------- elements ---------- */
-const blob = $('#blob'), face = $('#face'), shadow = $('#shadow'), stage = $('#stage'), msg = $('#msg'), coach = $('#coach');
+/* ================= elements & helpers ================= */
+const stage = $('#stage'), tc = $('#toy'), tx = tc.getContext('2d'), msg = $('#msg'), coach = $('#coach'), tname = $('#tname');
 const comboEl = $('#combo'), comboN = $('#comboN'), comboBar = $('#comboBar');
 const rushHud = $('#rushHud'), rushTime = $('#rushTime'), rushScore = $('#rushScore'), rushBar = $('#rushBar'), cd = $('#countdown'), btnRush = $('#btnRush');
-const wrap = $('#wrap'), wrapMsg = $('#wrapMsg');
+const wrap = $('#wrap'), wrapMsg = $('#wrapMsg'), popit = $('#popit'), popitMsg = $('#popitMsg');
 const toysEl = $('#toys'), nextEl = $('#next'), colorsEl = $('#colors'), achsEl = $('#achs');
 const sTotal = $('#sTotal'), sCombo = $('#sCombo'), sRush = $('#sRush');
-const btnSound = $('#btnSound'), btnHaptic = $('#btnHaptic'), btnReset = $('#btnReset'), toastsEl = $('#toasts');
+const btnSound = $('#btnSound'), volEl = $('#vol'), btnHaptic = $('#btnHaptic'), btnReset = $('#btnReset'), toastsEl = $('#toasts');
 const cv = $('#fx'), cx = cv.getContext('2d');
 
-/* ---------- helpers ---------- */
 function shade(hex, amt) {
   let h = hex.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&');
   const n = parseInt(h, 16), f = v => Math.round(amt < 0 ? v * (1 + amt) : v + (255 - v) * amt);
@@ -393,41 +582,29 @@ function shade(hex, amt) {
 }
 function floatAt(txt, x, y, cls = '') {
   const el = document.createElement('div');
-  el.className = 'floaty ' + cls; el.textContent = txt;
-  el.style.left = x + 'px'; el.style.top = y + 'px';
-  document.body.appendChild(el);
-  el.addEventListener('animationend', () => el.remove());
+  el.className = 'floaty ' + cls; el.textContent = txt; el.style.left = x + 'px'; el.style.top = y + 'px';
+  document.body.appendChild(el); el.addEventListener('animationend', () => el.remove());
 }
 function toast(icon, title, sub) {
-  const el = document.createElement('div');
-  el.className = 'toast';
+  const el = document.createElement('div'); el.className = 'toast';
   el.innerHTML = `<span class="ti">${icon}</span><span><small>${title}</small><b>${sub}</b></span>`;
-  toastsEl.appendChild(el);
-  setTimeout(() => el.remove(), 3300);
+  toastsEl.appendChild(el); setTimeout(() => el.remove(), 3300);
 }
 function restartAnim(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
-const blobCenter = (fy = .45) => { const r = blob.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * fy]; };
 
-/* ---------- particles ---------- */
+/* ================= particles (full-screen overlay) ================= */
 let W = 0, H = 0, parts = [], cvDirty = false;
-function resize() {
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
-  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-addEventListener('resize', resize); resize();
+function resizeFx() { const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+addEventListener('resize', resizeFx); resizeFx();
 function burst(x, y, n, pw = 1, o = {}) {
   const c = curColor(), cols = o.colors || [c, '#ffffff', shade(c, -.18)];
   for (let i = 0; i < n; i++) {
     const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.6, sp = (140 + Math.random() * 260) * pw;
-    parts.push({k:'drop', x, y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, g:900, life:0, max:.55 + Math.random()*.45, r:3 + Math.random()*5*pw, c:cols[i % cols.length]});
+    parts.push({k:'drop', x, y, vx:Math.cos(a) * sp, vy:Math.sin(a) * sp, g:900, life:0, max:.55 + Math.random() * .45, r:3 + Math.random() * 5 * pw, c:cols[i % cols.length]});
   }
   const em = o.emoji === undefined ? cur().fx : o.emoji;
-  if (em) {
-    const m = Math.max(1, Math.round(n / 5));
-    for (let i = 0; i < m; i++) parts.push({k:'emo', ch:em[i % em.length], x:x + (Math.random() - .5) * 60, y, vx:(Math.random() - .5) * 220, vy:-(180 + Math.random() * 220) * pw, g:260, life:0, max:.9 + Math.random() * .5, r:18 + Math.random() * 14, rot:Math.random() - .5, vr:(Math.random() - .5) * 4});
-  }
-  if (o.ring !== false) parts.push({k:'ring', x, y, life:0, max:.4, r:40, grow:110 * pw, c:o.ringColor || shade(c, -.1)});
+  if (em) { const m = Math.max(1, Math.round(n / 5)); for (let i = 0; i < m; i++) parts.push({k:'emo', ch:em[i % em.length], x:x + (Math.random() - .5) * 60, y, vx:(Math.random() - .5) * 220, vy:-(180 + Math.random() * 220) * pw, g:260, life:0, max:.9 + Math.random() * .5, r:18 + Math.random() * 14, rot:Math.random() - .5, vr:(Math.random() - .5) * 4}); }
+  if (o.ring !== false) parts.push({k:'ring', x, y, life:0, max:.4, r:30, grow:100 * pw, c:o.ringColor || shade(c, -.1)});
   if (parts.length > 500) parts.splice(0, parts.length - 500);
 }
 function drawParts(dt) {
@@ -437,157 +614,275 @@ function drawParts(dt) {
     const p = parts[i]; p.life += dt;
     if (p.life >= p.max) { parts.splice(i, 1); continue; }
     const f = 1 - p.life / p.max;
-    if (p.k === 'ring') {
-      cx.globalAlpha = f * .6; cx.strokeStyle = p.c; cx.lineWidth = 5 * f + 1;
-      cx.beginPath(); cx.arc(p.x, p.y, p.r + (1 - f) * p.grow, 0, 6.2832); cx.stroke(); continue;
-    }
+    if (p.k === 'ring') { cx.globalAlpha = f * .6; cx.strokeStyle = p.c; cx.lineWidth = 5 * f + 1; cx.beginPath(); cx.arc(p.x, p.y, p.r + (1 - f) * p.grow, 0, TAU); cx.stroke(); continue; }
     p.vy += p.g * dt; p.vx *= 1 - 1.2 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-    if (p.k === 'drop') {
-      cx.globalAlpha = Math.min(1, f * 1.5); cx.fillStyle = p.c;
-      cx.beginPath(); cx.arc(p.x, p.y, p.r * (.4 + .6 * f), 0, 6.2832); cx.fill();
-    } else {
-      p.rot += p.vr * dt; cx.globalAlpha = Math.min(1, f * 1.6);
-      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot);
-      cx.font = `${p.r | 0}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
-      cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(p.ch, 0, 0); cx.restore();
-    }
+    if (p.k === 'drop') { cx.globalAlpha = Math.min(1, f * 1.5); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r * (.4 + .6 * f), 0, TAU); cx.fill(); }
+    else { p.rot += p.vr * dt; cx.globalAlpha = Math.min(1, f * 1.6); cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.font = `${p.r | 0}px ${EMOJI_FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(p.ch, 0, 0); cx.restore(); }
   }
   cx.globalAlpha = 1;
 }
 
-/* ---------- squish physics ---------- */
-const P = {s:-.3, v:0, tg:0, sk:0, skT:0, on:false, t0:0, y0:0, dy:0, maxSt:0, held:false, pid:null};
+/* ================= the soft-body squishy ================= */
+const NP = 48, D = new Float32Array(NP), DV = new Float32Array(NP), DT = new Float32Array(NP);
+let SHAPE = [], SW = 0, SH = 0, SDPR = 1;
+const PTS = Array.from({length: NP}, () => [0, 0]);
+let BB = {cx: 0, cy: 0, rx: 100, ry: 90, top: 0};
+function sizeStage() { const r = stage.getBoundingClientRect(); SDPR = Math.min(2, devicePixelRatio || 1); SW = r.width; SH = r.height; tc.width = Math.max(1, SW * SDPR | 0); tc.height = Math.max(1, SH * SDPR | 0); }
+if (window.ResizeObserver) new ResizeObserver(sizeStage).observe(stage); else addEventListener('resize', sizeStage);
+sizeStage();
+function buildShape() {
+  const sh = cur().shape || 'mochi'; SHAPE = []; let maxY = 0;
+  for (let i = 0; i < NP; i++) {
+    const th = i / NP * TAU, c = Math.cos(th), s = Math.sin(th);
+    let m = 1, x = c, y = s;
+    if (sh === 'star') m = 1 + .2 * Math.cos(5 * (th - Math.PI * 1.5));
+    if (sh === 'cloud' && s < .3) m = 1 + .08 * Math.abs(Math.cos(3 * (th - Math.PI * 1.5))) - .04;
+    if (sh === 'ghost') { if (s > 0) y = s * 1.05 + .07 * Math.sin(8 * th) * s; }
+    else if (s > 0) { const fl = sh === 'puddle' ? .4 : sh === 'loaf' ? .5 : sh === 'star' ? .9 : .6; y = Math.pow(s, fl); x = c * (1 + .07 * s); }
+    x *= m; y *= m;
+    SHAPE.push({x, y, th}); maxY = Math.max(maxY, y);
+  }
+  for (let i = 0; i < NP; i++) {
+    const a = SHAPE[(i - 1 + NP) % NP], b = SHAPE[(i + 1) % NP], p = SHAPE[i];
+    let nx = b.y - a.y, ny = -(b.x - a.x); const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+    if (nx * p.x + ny * p.y < 0) { nx = -nx; ny = -ny; }
+    p.nx = nx; p.ny = ny;
+  }
+  SHAPE.maxY = maxY;
+  D.fill(0); DV.fill(0);
+}
+const fingers = new Map();
+const P = {s: -.3, v: 0, tg: 0, sk: 0, skT: 0, on: false};
+
+function stepToy(now, dt) {
+  const t = cur();
+  // finger targets: dents where you press, a pointy pull when you drag up
+  DT.fill(0);
+  let pull = 0, n = 0, maxHold = 0, lean = 0;
+  const halfW = BB.rx || 100;
+  for (const f of fingers.values()) {
+    n++;
+    const holdS = (now - f.t0) / 1000, hold = Math.min(1, holdS / .7);
+    maxHold = Math.max(maxHold, holdS);
+    const lx = clamp((f.x - BB.cx) / halfW, -.97, .97), th0 = Math.PI * 1.5 + Math.asin(lx);
+    let amp, sig;
+    if (f.dy > 8) { const st = Math.min((f.dy - 8) / 240, .42); pull = Math.max(pull, st); amp = -st * 60; sig = .3; lean += lx * 10; }
+    else { amp = 18 + 30 * hold; sig = .42; lean -= lx * 14; }
+    for (let i = 0; i < NP; i++) { let a = SHAPE[i].th - th0; a = ((a + Math.PI) % TAU + TAU) % TAU - Math.PI; DT[i] += amp * Math.exp(-a * a / (2 * sig * sig)); }
+    if (holdS > 2 && !f.held) { f.held = true; flag('hold'); const r = stage.getBoundingClientRect(); floatAt('so deep… 🤲', r.left + f.x, r.top + BB.top - 20, 'small'); buzz(30); }
+  }
+  P.on = n > 0;
+  P.tg = P.on ? (pull > 0 ? -pull : Math.min(.46, .15 + Math.min(maxHold / .7, 1) * .17 + .06 * (n - 1))) : 0;
+  P.skT = P.on ? clamp(lean / n, -14, 14) : 0;
+  // global squash & stretch spring + the dent ring
+  const k = P.on ? 260 : t.k, d = P.on ? 22 : t.d, steps = 4, h = dt / steps;
+  const kd = P.on ? 380 : t.k * 1.5, cdmp = P.on ? 26 : t.d * 1.3, kc = 700, kv = t.k * .7;
+  for (let s = 0; s < steps; s++) {
+    const a = -k * (P.s - P.tg) - d * P.v; P.v += a * h; P.s += P.v * h;
+    let mean = 0; for (let i = 0; i < NP; i++) mean += D[i]; mean /= NP;
+    for (let i = 0; i < NP; i++) {
+      const l = D[(i - 1 + NP) % NP], r = D[(i + 1) % NP];
+      DV[i] += (-kd * (D[i] - DT[i]) - cdmp * DV[i] + kc * (l + r - 2 * D[i]) - kv * mean) * h;
+    }
+    for (let i = 0; i < NP; i++) D[i] += DV[i] * h;
+  }
+  P.sk += (P.skT - P.sk) * Math.min(1, dt * 10);
+  let e = 0; for (let i = 0; i < NP; i++) e += Math.abs(DV[i]); dentE = e / NP;
+}
+
+function drawToy(now) {
+  const t = cur(), dims = SHAPES[t.shape] || SHAPES.mochi;
+  tx.setTransform(SDPR, 0, 0, SDPR, 0, 0); tx.clearRect(0, 0, SW, SH);
+  if (!SW) return;
+  const R = clamp(SW * .3, 60, 108), RX = R * dims.rx, RY = R * .9 * dims.ry;
+  const ground = SH - 78, CX = SW / 2;
+  const s = P.s, rest = !P.on && Math.abs(s) < .01 && Math.abs(P.v) < .05;
+  const idle = rest ? Math.sin(now / 650) * .015 : 0;
+  const sy = 1 - s + idle, sx = Math.max(.5, 1 + s * (s > 0 ? .7 : .42) - idle * .5);
+  const fy = t.float ? 20 + Math.sin(now / 520) * 7 : 0, base = ground - fy;
+  const lean = Math.tan(P.sk * Math.min(1, Math.abs(s) * 2.5 + .3) * Math.PI / 180), bot = SHAPE.maxY * RY;
+  let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9, ex = 0, ey = 0;
+  for (let i = 0; i < NP; i++) {
+    const q = SHAPE[i], lx = q.x * RX - q.nx * D[i], ly = q.y * RY - q.ny * D[i], hgt = (bot - ly) * sy;
+    let X = CX + lx * sx - lean * hgt, Y = base - hgt;
+    if (!t.float && Y > ground) Y = ground;
+    PTS[i][0] = X; PTS[i][1] = Y; ex += X; ey += Y;
+    if (X < minX) minX = X; if (X > maxX) maxX = X; if (Y < minY) minY = Y; if (Y > maxY) maxY = Y;
+  }
+  ex /= NP; ey /= NP;
+  const w = maxX - minX, h = maxY - minY;
+  BB = {cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, rx: w / 2, ry: h / 2, top: minY};
+  const path = new Path2D();
+  const m0 = PTS[NP - 1], q0 = PTS[0];
+  path.moveTo((m0[0] + q0[0]) / 2, (m0[1] + q0[1]) / 2);
+  for (let i = 0; i < NP; i++) { const a = PTS[i], b = PTS[(i + 1) % NP]; path.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+  path.closePath();
+
+  // floor shadow
+  const shW = Math.max(10, w * .55 * (t.float ? .75 - fy / 160 : 1));
+  tx.save(); tx.translate(CX, ground + 5); tx.scale(1, .16);
+  const sg = tx.createRadialGradient(0, 0, 0, 0, 0, shW); sg.addColorStop(0, `rgba(130,50,110,${t.float ? .18 : .3})`); sg.addColorStop(1, 'rgba(130,50,110,0)');
+  tx.fillStyle = sg; tx.beginPath(); tx.arc(0, 0, shW, 0, TAU); tx.fill(); tx.restore();
+
+  const col = curColor(), dark = shade(col, t.gold ? -.38 : -.24);
+  if (t.ring) ring(ex, ey, w * .78, h * .2, false, dark);
+  const g = tx.createRadialGradient(BB.cx - w * .18, minY + h * .28, 2, BB.cx, minY + h * .55, Math.max(w, h) * .75);
+  g.addColorStop(0, shade(col, .55)); g.addColorStop(.5, col); g.addColorStop(1, dark);
+  tx.globalAlpha = t.alpha || 1; tx.fillStyle = g; tx.fill(path); tx.globalAlpha = 1;
+
+  tx.save(); tx.clip(path);
+  if (t.rainbow || t.sheen) {
+    const rg = tx.createLinearGradient(minX, minY, maxX, maxY), cs = ['#ffb3d9','#ffd9a8','#fff3a8','#bff2c4','#b8e4ff','#d9c4ff'];
+    const off = t.sheen ? (now / 4000) % 1 : 0;
+    cs.forEach((c, i) => rg.addColorStop(((i / (cs.length - 1)) * .999 + off) % 1, c));
+    tx.globalAlpha = t.sheen ? .3 : .5; tx.fillStyle = rg; tx.fillRect(minX - 5, minY - 5, w + 10, h + 10); tx.globalAlpha = 1;
+  }
+  if (t.inner) {
+    tx.fillStyle = 'rgba(255,255,255,.35)'; tx.strokeStyle = 'rgba(255,255,255,.6)'; tx.lineWidth = 1.5;
+    for (let i = 0; i < 7; i++) { const bx = ex + Math.sin(i * 2.1 + now / 1400) * w * .3, by = ey + Math.cos(i * 1.7 + now / 1700) * h * .25 + h * .05, br = 3 + (i % 3) * 3; tx.beginPath(); tx.arc(bx, by, br, 0, TAU); tx.fill(); tx.stroke(); }
+  }
+  const bg = tx.createLinearGradient(0, minY, 0, maxY); bg.addColorStop(.5, 'rgba(90,30,70,0)'); bg.addColorStop(1, 'rgba(90,30,70,.16)');
+  tx.fillStyle = bg; tx.fillRect(minX - 5, minY - 5, w + 10, h + 10);
+  for (let i = 0; i < NP; i += 2) { // shading inside each dent
+    if (D[i] > 5) {
+      const q = SHAPE[i], rr = 18 + D[i] * .7, px = PTS[i][0] - q.nx * rr * .4, py = PTS[i][1] - q.ny * rr * .4, a = Math.min(.2, D[i] / 170);
+      const dg = tx.createRadialGradient(px, py, 0, px, py, rr); dg.addColorStop(0, `rgba(90,30,70,${a.toFixed(3)})`); dg.addColorStop(1, 'rgba(90,30,70,0)');
+      tx.fillStyle = dg; tx.fillRect(px - rr, py - rr, rr * 2, rr * 2);
+    }
+  }
+  const gl = t.gloss || 1, gx = BB.cx - w * .2 - lean * h * .6, gyy = minY + h * .24, grx = Math.max(4, w * .17 * gl), gry = Math.max(2, h * .1 * gl);
+  tx.save(); tx.translate(gx, gyy); tx.rotate(-.35); tx.scale(1, gry / grx);
+  const hg = tx.createRadialGradient(0, 0, 0, 0, 0, grx); hg.addColorStop(0, 'rgba(255,255,255,.92)'); hg.addColorStop(.6, 'rgba(255,255,255,.35)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+  tx.fillStyle = hg; tx.beginPath(); tx.arc(0, 0, grx, 0, TAU); tx.fill(); tx.restore();
+  tx.strokeStyle = 'rgba(255,255,255,.55)'; tx.lineWidth = 5; tx.stroke(path);
+  tx.restore();
+  tx.globalAlpha = .35; tx.strokeStyle = shade(col, -.4); tx.lineWidth = 1.5; tx.stroke(path); tx.globalAlpha = 1;
+
+  // the face
+  tx.save(); tx.translate(ex, ey + h * .04); tx.scale(Math.min(1.35, sx), Math.min(1.45, sy));
+  tx.font = `${R * .9 | 0}px ${EMOJI_FONT}`; tx.textAlign = 'center'; tx.textBaseline = 'middle';
+  tx.shadowColor = 'rgba(90,30,70,.18)'; tx.shadowBlur = 8; tx.shadowOffsetY = 4;
+  tx.fillText(t.e, 0, 0); tx.restore();
+  if (t.ring) ring(ex, ey, w * .78, h * .2, true, dark);
+}
+function ring(x, y, rx, ry, front, col) {
+  tx.save(); tx.translate(x, y + ry * .3); tx.rotate(-.25); tx.beginPath();
+  tx.ellipse(0, 0, Math.max(1, rx), Math.max(1, ry), 0, front ? 0 : Math.PI, front ? Math.PI : TAU);
+  tx.strokeStyle = col; tx.globalAlpha = .8; tx.lineWidth = 8; tx.lineCap = 'round'; tx.stroke(); tx.restore();
+}
+
+/* ================= main loop ================= */
 let lastT = performance.now(), lastSquish = 0, combo = 0, rush = null, counting = false, cdTimer = 0, mode = 'squish';
 const COMBO_WIN = 750;
-
 function frame(now) {
   const dt = Math.min(.033, Math.max(0, (now - lastT) / 1000)); lastT = now;
-  const t = cur();
-  let k = t.k, d = t.d;
-  if (P.on) {
-    const hold = (now - P.t0) / 1000;
-    P.tg = P.dy > 8 ? -Math.min((P.dy - 8) / 240, .5) : .2 + Math.min(hold / .7, 1) * .22;
-    k = 260; d = 22;
-    if (hold > 2 && !P.held) { P.held = true; flag('hold'); const [x, y] = blobCenter(.2); floatAt('so deep… 🤲', x, y, 'small'); buzz(30); }
-  } else P.tg = 0;
-  const steps = 4, h = dt / steps;
-  for (let i = 0; i < steps; i++) { const a = -k * (P.s - P.tg) - d * P.v; P.v += a * h; P.s += P.v * h; }
-  P.sk += (P.skT - P.sk) * Math.min(1, dt * 10);
-  const s = P.s;
-  const idle = (!P.on && Math.abs(s) < .01 && Math.abs(P.v) < .05) ? Math.sin(now / 650) * .015 : 0;
-  const sy = 1 - s + idle, sx = Math.max(.5, 1 + s * (s > 0 ? .7 : .42) - idle * .5);
-  blob.style.transform = `skewX(${(P.sk * Math.min(1, Math.abs(s) * 2.5)).toFixed(2)}deg) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
-  shadow.style.transform = `scaleX(${Math.max(.5, 1 + s * .8).toFixed(3)})`;
-  shadow.style.opacity = Math.max(.25, Math.min(1, .8 + s * .6)).toFixed(2);
-
+  if (mode === 'squish') { stepToy(now, dt); drawToy(now); updateLive(); }
   if (combo > 1) {
     const f = 1 - (now - lastSquish) / COMBO_WIN;
     if (f <= 0) { combo = 0; comboEl.classList.remove('show'); } else comboBar.style.width = (f * 100).toFixed(1) + '%';
   }
   if (rush) {
     const left = Math.max(0, rush.end - now);
-    rushTime.textContent = (left / 1000).toFixed(1);
-    rushBar.style.width = (left / 200).toFixed(1) + '%';
+    rushTime.textContent = (left / 1000).toFixed(1); rushBar.style.width = (left / 200).toFixed(1) + '%';
     if (left <= 0) endRush();
   }
   drawParts(dt);
   requestAnimationFrame(frame);
 }
 
-function press(x, y) {
+/* ================= squishing ================= */
+const local = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const onToy = (x, y) => ((x - BB.cx) / (BB.rx || 1)) ** 2 + ((y - BB.cy) / (BB.ry || 1)) ** 2 < 1.5;
+stage.addEventListener('pointerdown', e => {
+  const [x, y] = local(e);
+  if (!onToy(x, y)) return;
+  e.preventDefault();
+  try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+  stage.focus({preventScroll: true});
+  addFinger(e.pointerId, x, y);
+});
+stage.addEventListener('pointermove', e => {
+  const f = fingers.get(e.pointerId); if (!f) return;
+  const [x, y] = local(e); f.x = x; f.y = y; f.dy = f.y0 - y;
+  if (f.dy > 8) f.maxSt = Math.max(f.maxSt, Math.min((f.dy - 8) / 240, .5));
+});
+const lift = e => { const f = fingers.get(e.pointerId); if (!f) return; fingers.delete(e.pointerId); letGo(f); };
+['pointerup','pointercancel','lostpointercapture'].forEach(ev => stage.addEventListener(ev, lift));
+stage.addEventListener('contextmenu', e => e.preventDefault());
+
+function addFinger(id, x, y) {
   A();
-  P.on = true; P.t0 = performance.now(); P.y0 = y; P.dy = 0; P.maxSt = 0; P.held = false;
-  const r = blob.getBoundingClientRect();
-  P.skT = Math.max(-14, Math.min(14, ((x - (r.left + r.width / 2)) / r.width) * -28));
-  blob.classList.add('grab');
-  doSquish();
+  fingers.set(id, {x, y, y0: y, t0: performance.now(), dy: 0, maxSt: 0, held: false});
+  stage.classList.add('grab');
+  if (fingers.size >= 2) flag('multi');
+  doSquish(x, y);
 }
-function move(x, y) {
-  if (!P.on) return;
-  P.dy = P.y0 - y;
-  if (P.dy > 8) P.maxSt = Math.max(P.maxSt, Math.min((P.dy - 8) / 240, .5));
-}
-function release() {
-  if (!P.on) return;
-  P.on = false; P.skT = 0; blob.classList.remove('grab');
-  SFX.release(cur().snd, .95 + Math.random() * .1, P.maxSt);
-  if (P.maxSt > .38) {
+function letGo(f) {
+  if (!fingers.size) stage.classList.remove('grab');
+  play('release', f.x, {p: rnd(.95, 1.05), stretch: f.maxSt});
+  const r = stage.getBoundingClientRect();
+  if (f.maxSt > .38) {
     flag('stretch');
-    const [x, y] = blobCenter(.05);
-    burst(x, y, 26, 1.5); floatAt('MEGA STRETCH! 🫠', x, y - 40, 'huge'); buzz(25);
-  } else if (P.maxSt > .2) {
-    const [x, y] = blobCenter(.1); burst(x, y, 12, 1.1);
-  }
+    burst(r.left + f.x, r.top + BB.top + 10, 26, 1.5);
+    floatAt('MEGA STRETCH! 🫠', r.left + f.x, r.top + BB.top - 30, 'huge'); buzz(25);
+  } else if (f.maxSt > .2) burst(r.left + f.x, r.top + BB.top + 10, 12, 1.1);
 }
-function doSquish() {
+function doSquish(x, y) {
   const now = performance.now();
-  combo = now - lastSquish < COMBO_WIN ? combo + 1 : 1;
-  lastSquish = now;
-  const t = cur(), p = (.94 + Math.random() * .12) * (1 + Math.min(combo, 40) * .012);
-  SFX.press(t.snd, p); buzz(10);
-  const [bx, by] = blobCenter();
+  combo = now - lastSquish < COMBO_WIN ? combo + 1 : 1; lastSquish = now;
+  const t = cur(), yn = clamp((y - BB.top) / (BB.ry * 2 || 1), 0, 1);
+  const p = rnd(.94, 1.06) * (1 + Math.min(combo, 40) * .012) * (1.04 - yn * .08) * (1 - (fingers.size - 1) * .05);
+  play('press', x, {p});
+  if (combo >= 2) UI.combonote(combo, x);
+  buzz(10);
+  const r = stage.getBoundingClientRect(), bx = r.left + x, by = r.top + Math.max(y, BB.top + 12);
   burst(bx, by, 10 + (Math.min(combo, 30) / 2 | 0), 1 + Math.min(combo, 30) / 60);
   S.squishes++; S.total++;
+  if (!S.tried.includes(t.id)) S.tried.push(t.id);
   if (combo > S.bestCombo) S.bestCombo = combo;
   if (combo > 1) { comboN.textContent = 'x' + combo; comboEl.classList.add('show'); restartAnim(comboEl, 'pulse'); }
   if ([10,25,50,75,100,150,200,300].includes(combo)) comboMilestone(combo, bx, by);
   if (rush) rushScore.textContent = ++rush.score;
-  msg.textContent = pick(WORDS[t.snd] || WORDS.squish);
-  floatAt('+1', bx + (Math.random() - .5) * 90, by - 70);
+  msg.textContent = pick(mat().words);
+  floatAt('+1', bx + (Math.random() - .5) * 70, by - 50);
   coach.hidden = true;
   checkAll();
 }
 function comboMilestone(n, x, y) {
-  SFX.combo(); buzz([15, 40, 15]);
-  floatAt(`🔥 ${n}x COMBO!`, x, y - 120, 'huge');
-  burst(x, y, 40, 1.6);
-  restartAnim(stage, 'shake');
+  UI.combo(); buzz([15, 40, 15]);
+  floatAt(`🔥 ${n}x COMBO!`, x, y - 110, 'huge');
+  burst(x, y, 40, 1.6); restartAnim(stage, 'shake');
 }
-
-blob.addEventListener('pointerdown', e => {
-  if (P.pid !== null) return;
-  e.preventDefault(); P.pid = e.pointerId;
-  try { blob.setPointerCapture(e.pointerId); } catch (_) {}
-  press(e.clientX, e.clientY);
-});
-blob.addEventListener('pointermove', e => { if (e.pointerId === P.pid) move(e.clientX, e.clientY); });
-const up = e => { if (e.pointerId !== P.pid) return; P.pid = null; release(); };
-['pointerup','pointercancel','lostpointercapture'].forEach(ev => blob.addEventListener(ev, up));
-blob.addEventListener('contextmenu', e => e.preventDefault());
-
 let keyDown = false;
 addEventListener('keydown', e => {
-  const isKey = e.code === 'Space' || (e.key === 'Enter' && e.target === blob);
+  const isKey = e.code === 'Space' || (e.key === 'Enter' && e.target === stage);
   if (!isKey || mode !== 'squish') return;
-  if (e.target !== blob && e.target.closest && e.target.closest('button,input,a,label')) return;
+  if (e.target !== stage && e.target.closest && e.target.closest('button,input,a,label')) return;
   e.preventDefault();
   if (e.repeat || keyDown) return;
-  keyDown = true;
-  const [x, y] = blobCenter(.5); press(x, y);
+  keyDown = true; addFinger('key', BB.cx + rnd(-20, 20), BB.top + 10);
 });
 addEventListener('keyup', e => {
   if (!keyDown || !(e.code === 'Space' || e.key === 'Enter')) return;
-  e.preventDefault(); keyDown = false; release();
+  e.preventDefault(); keyDown = false;
+  const f = fingers.get('key'); if (f) { fingers.delete('key'); letGo(f); }
 });
-// drop focus from buttons after mouse/touch clicks so the space bar keeps squishing
 document.addEventListener('click', e => { if (e.detail > 0) { const b = e.target.closest && e.target.closest('button'); if (b) b.blur(); } });
 
-/* ---------- squish rush ---------- */
+/* ================= squish rush ================= */
 btnRush.addEventListener('click', startRush);
 function startRush() {
   if (rush || counting) return;
-  A(); SFX.click(); counting = true; btnRush.disabled = true;
-  clearTimeout(cdTimer); cd.classList.remove('pop');
+  A(); counting = true; btnRush.disabled = true; clearTimeout(cdTimer); cd.classList.remove('pop');
   let n = 3; cd.hidden = false;
   const step = () => {
     if (mode !== 'squish') { counting = false; cd.hidden = true; btnRush.disabled = false; return; }
-    if (n > 0) { cd.textContent = n; restartAnim(cd, 'pop'); SFX.beep(false); n--; cdTimer = setTimeout(step, 700); }
+    if (n > 0) { cd.textContent = n; restartAnim(cd, 'pop'); UI.beep(false); n--; cdTimer = setTimeout(step, 700); }
     else {
-      cd.textContent = 'SQUISH!'; restartAnim(cd, 'pop'); SFX.beep(true);
+      cd.textContent = 'SQUISH!'; restartAnim(cd, 'pop'); UI.beep(true);
       cdTimer = setTimeout(() => { cd.hidden = true; }, 550);
       counting = false; combo = 0; comboEl.classList.remove('show');
-      rush = {end: performance.now() + 20000, score: 0};
-      rushScore.textContent = '0'; rushHud.hidden = false;
+      rush = {end: performance.now() + 20000, score: 0}; rushScore.textContent = '0'; rushHud.hidden = false;
     }
   };
   step();
@@ -600,71 +895,88 @@ function endRush() {
   if (mode === 'squish') {
     clearTimeout(cdTimer);
     cd.innerHTML = `<div><small>TIME!</small><b>${sc}</b><small>${best ? '🎉 NEW BEST!' : 'best: ' + S.rushBest}</small></div>`;
-    cd.hidden = false; restartAnim(cd, 'pop');
-    cdTimer = setTimeout(() => { cd.hidden = true; }, 2600);
-    SFX.fanfare();
-    if (best && sc > 0) { const [x, y] = blobCenter(.2); burst(x, y, 50, 1.8); restartAnim(stage, 'shake'); }
+    cd.hidden = false; restartAnim(cd, 'pop'); cdTimer = setTimeout(() => { cd.hidden = true; }, 2600);
+    UI.fanfare();
+    if (best && sc > 0) { const r = stage.getBoundingClientRect(); burst(r.left + BB.cx, r.top + BB.top, 50, 1.8); restartAnim(stage, 'shake'); }
   }
   checkAll();
 }
 
-/* ---------- bubble wrap ---------- */
-let bubLeft = 0, wrapDown = false;
+/* ================= bubble wrap & pop it ================= */
+function swipeGrid(el, sel, isDone, onPop) {
+  let down = false;
+  const tryAt = (x, y) => { const t = document.elementFromPoint(x, y), b = t && t.closest && t.closest(sel); if (b && el.contains(b) && !isDone(b)) onPop(b); };
+  el.addEventListener('pointerdown', e => { down = true; A(); try { el.setPointerCapture(e.pointerId); } catch (_) {} tryAt(e.clientX, e.clientY); });
+  el.addEventListener('pointermove', e => { if (down) tryAt(e.clientX, e.clientY); });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev => el.addEventListener(ev, () => { down = false; }));
+  el.addEventListener('click', e => { if (e.detail !== 0) return; const b = e.target.closest(sel); if (b && !isDone(b)) onPop(b); });
+}
+let bubLeft = 0;
 function buildWrap() {
   wrap.innerHTML = '';
-  for (let i = 0; i < 48; i++) {
-    const b = document.createElement('button');
-    b.className = 'bub'; b.type = 'button'; b.setAttribute('aria-label', 'Bubble');
-    b.style.setProperty('--r', (Math.random() * 30 - 15).toFixed(1) + 'deg');
-    wrap.appendChild(b);
-  }
+  for (let i = 0; i < 48; i++) { const b = document.createElement('button'); b.className = 'bub'; b.type = 'button'; b.setAttribute('aria-label', 'Bubble'); b.style.setProperty('--r', rnd(-15, 15).toFixed(1) + 'deg'); wrap.appendChild(b); }
   bubLeft = 48;
 }
-function tryPop(x, y) {
-  const el = document.elementFromPoint(x, y), b = el && el.closest && el.closest('.bub');
-  if (b && wrap.contains(b) && !b.classList.contains('popped')) popBub(b);
-}
-wrap.addEventListener('pointerdown', e => {
-  wrapDown = true; A();
-  try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
-  tryPop(e.clientX, e.clientY);
-});
-wrap.addEventListener('pointermove', e => { if (wrapDown) tryPop(e.clientX, e.clientY); });
-['pointerup','pointercancel','lostpointercapture'].forEach(ev => wrap.addEventListener(ev, () => { wrapDown = false; }));
-wrap.addEventListener('click', e => { // keyboard (Enter/Space on a focused bubble)
-  if (e.detail !== 0) return;
-  const b = e.target.closest('.bub'); if (b && !b.classList.contains('popped')) popBub(b);
-});
-function popBub(b) {
+swipeGrid(wrap, '.bub', b => b.classList.contains('popped'), b => {
   b.classList.add('popped'); b.setAttribute('aria-label', 'Popped bubble');
-  const r = b.getBoundingClientRect();
-  SFX.pop(.85 + Math.random() * .4); buzz(8);
-  burst(r.left + r.width / 2, r.top + r.height / 2, 6, .6, {colors:['#ffffff','#cfe9ff','#e8dcff'], emoji: Math.random() < .25 ? ['🫧'] : null, ringColor:'#9fd0f5'});
+  const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  UI.pop(x); buzz(8);
+  burst(x, y, 6, .6, {colors: ['#ffffff','#cfe9ff','#e8dcff'], emoji: Math.random() < .25 ? ['🫧'] : null, ringColor: '#9fd0f5'});
   S.pops++; S.total++; bubLeft--;
-  wrapMsg.textContent = `${pick(WORDS.pop)} ${48 - bubLeft}/48`;
+  wrapMsg.textContent = `${pick(['pop!','plip!','pop pop!','crack!','snap!'])} ${48 - bubLeft}/48`;
   checkAll();
   if (bubLeft === 0) {
-    flag('sheet');
-    wrapMsg.textContent = 'Sheet cleared! 🎉 Fresh one coming…';
-    SFX.fanfare(); const wr = wrap.getBoundingClientRect();
-    burst(wr.left + wr.width / 2, wr.top + wr.height / 2, 40, 1.6, {colors:['#ffffff','#cfe9ff','#ffc4de'], emoji:['🫧','✨']});
-    setTimeout(() => { buildWrap(); SFX.crinkle(); wrapMsg.textContent = 'Fresh sheet! Pop pop pop 🫧'; }, 900);
+    flag('sheet'); wrapMsg.textContent = 'Sheet cleared! 🎉 Fresh one coming…'; UI.fanfare();
+    const wr = wrap.getBoundingClientRect(); burst(wr.left + wr.width / 2, wr.top + wr.height / 2, 40, 1.6, {colors: ['#ffffff','#cfe9ff','#ffc4de'], emoji: ['🫧','✨']});
+    setTimeout(() => { buildWrap(); UI.crinkle(); wrapMsg.textContent = 'Fresh sheet! Pop pop pop 🫧'; }, 900);
   }
+});
+const PI_COLS = ['#ff9bb5','#ffbf8a','#ffe38a','#a8eeb0','#9fd8ff','#c9b0ff'];
+let piLeft = 0;
+function buildPopit() {
+  popit.innerHTML = '';
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
+    const b = document.createElement('button'); b.className = 'pi'; b.type = 'button'; b.setAttribute('aria-label', 'Pop it bubble');
+    b.style.setProperty('--pc', PI_COLS[r]); b.style.setProperty('--pd', shade(PI_COLS[r], -.2)); b.dataset.c = PI_COLS[r]; popit.appendChild(b);
+  }
+  piLeft = 36;
 }
+swipeGrid(popit, '.pi', b => b.classList.contains('down'), b => {
+  b.classList.add('down'); b.setAttribute('aria-label', 'Pressed bubble');
+  const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, col = b.dataset.c;
+  UI.bloop(x); buzz(9);
+  burst(x, y, 5, .5, {colors: [col, '#ffffff'], emoji: null, ringColor: col});
+  S.pops++; S.total++; piLeft--;
+  popitMsg.textContent = `${pick(['bloop!','pop!','boop!','plop!','squish!'])} ${36 - piLeft}/36`;
+  checkAll();
+  if (piLeft === 0) {
+    S.flips++; popitMsg.textContent = 'FLIP! 🔄';
+    setTimeout(() => {
+      UI.flip(); restartAnim(popit, 'flip');
+      setTimeout(() => { popit.querySelectorAll('.pi').forEach(p => { p.classList.remove('down'); p.setAttribute('aria-label', 'Pop it bubble'); }); piLeft = 36; popitMsg.textContent = `Flipped ${S.flips} time${S.flips === 1 ? '' : 's'}! Go again 🌈`; }, 330);
+      checkAll();
+    }, 250);
+  }
+});
 
-/* ---------- tabs ---------- */
+/* ================= tabs ================= */
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
 function setMode(m) {
   if (m === mode) return;
-  mode = m; SFX.click();
+  mode = m; UI.click();
   document.querySelectorAll('.tab').forEach(b => { const on = b.dataset.mode === m; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-  $('#squishView').hidden = m !== 'squish';
-  $('#wrapView').hidden = m !== 'wrap';
+  $('#squishView').hidden = m !== 'squish'; $('#wrapView').hidden = m !== 'wrap'; $('#popitView').hidden = m !== 'popit';
   if (m === 'wrap' && !wrap.children.length) buildWrap();
-  if (m !== 'squish') { if (rush) endRush(); if (P.on) { P.pid = null; release(); } }
+  if (m === 'popit' && !popit.children.length) buildPopit();
+  if (m !== 'squish') {
+    if (rush) endRush();
+    for (const [id, f] of [...fingers]) { fingers.delete(id); letGo(f); }
+    keyDown = false;
+    if (live && ac) { const t = ac.currentTime; live.gN.gain.setTargetAtTime(0, t, .02); live.gO.gain.setTargetAtTime(0, t, .02); live.gC.gain.setTargetAtTime(0, t, .02); }
+  } else requestAnimationFrame(sizeStage);
 }
 
-/* ---------- toys, colours, achievements ---------- */
+/* ================= panels ================= */
 function renderToys() {
   toysEl.innerHTML = TOYS.map(t => {
     const locked = S.total < t.u;
@@ -675,39 +987,27 @@ function renderToys() {
 function renderNext() {
   const nx = TOYS.find(t => S.total < t.u);
   if (!nx) { nextEl.innerHTML = '<span>🌈 You unlocked every squishy!</span>'; return; }
-  const prev = Math.max(0, ...TOYS.filter(t => t.u <= S.total).map(t => t.u));
-  const f = (S.total - prev) / (nx.u - prev);
+  const prev = Math.max(0, ...TOYS.filter(t => t.u <= S.total).map(t => t.u)), f = (S.total - prev) / (nx.u - prev);
   nextEl.innerHTML = `<span>Next: <b>${nx.e} ${nx.name}</b></span><span>${S.total.toLocaleString()} / ${nx.u.toLocaleString()}</span><i><b style="width:${(f * 100).toFixed(1)}%"></b></i>`;
 }
 toysEl.addEventListener('click', e => {
   const b = e.target.closest('.toybtn'); if (!b) return;
   const t = TOYS.find(x => x.id === b.dataset.id);
   if (S.total < t.u) {
-    SFX.locked(); restartAnim(b, 'nope');
-    const r = b.getBoundingClientRect();
-    floatAt(`🔒 ${(t.u - S.total).toLocaleString()} more`, r.left + r.width / 2, r.top, 'small');
+    UI.locked(); restartAnim(b, 'nope');
+    const r = b.getBoundingClientRect(); floatAt(`🔒 ${(t.u - S.total).toLocaleString()} more`, r.left + r.width / 2, r.top, 'small');
     return;
   }
+  if (mode !== 'squish') setMode('squish');
   if (t.id === S.toy) return;
   S.toy = t.id; S.color = null;
-  applyToy(); renderToys(); renderColors(); SFX.unlock();
+  applyToy(); renderToys(); renderColors(); UI.unlock();
   P.s = -.3; P.v = 0;
-  const [x, y] = blobCenter(.3); burst(x, y, 16, 1.1);
+  const r = stage.getBoundingClientRect(); burst(r.left + SW / 2, r.top + SH * .45, 16, 1.1);
   msg.textContent = `${t.name}! Give it a squish.`;
-  if (mode !== 'squish') setMode('squish');
   save();
 });
-function applyToy() {
-  face.textContent = cur().e;
-  blob.setAttribute('aria-label', `${cur().name} squishy. Press to squish, hold to squeeze, drag up to stretch.`);
-  applyColor();
-}
-function applyColor() {
-  const c = curColor();
-  blob.style.setProperty('--c', c);
-  blob.style.setProperty('--d', shade(c, -.22));
-  blob.style.setProperty('--l', shade(c, .5));
-}
+function applyToy() { buildShape(); tname.textContent = cur().name; stage.setAttribute('aria-label', `${cur().name}. Press to squish, hold to squeeze, drag up to stretch.`); }
 function renderColors() {
   const custom = S.color && !COLORS.includes(S.color);
   colorsEl.innerHTML = COLORS.map(c => c === 'auto'
@@ -717,24 +1017,39 @@ function renderColors() {
 }
 function markColors() {
   const custom = S.color && !COLORS.includes(S.color);
-  colorsEl.querySelectorAll('.sw').forEach(el => {
-    const c = el.dataset.c;
-    el.classList.toggle('on', c ? (c === 'auto' ? !S.color : S.color === c) : !!custom);
-  });
+  colorsEl.querySelectorAll('.sw').forEach(el => { const c = el.dataset.c; el.classList.toggle('on', c ? (c === 'auto' ? !S.color : S.color === c) : !!custom); });
 }
 function setColor(c, record) {
-  S.color = c; applyColor(); markColors();
+  S.color = c; markColors();
   if (record && c && !S.colors.includes(c)) S.colors.push(c);
-  P.v += 2.2;
-  checkAch(); save();
+  P.v += 2.2; checkAch(); save();
 }
-colorsEl.addEventListener('click', e => {
-  const b = e.target.closest('button.sw'); if (!b) return;
-  SFX.click(); setColor(b.dataset.c === 'auto' ? null : b.dataset.c, true);
-});
-colorsEl.addEventListener('input', e => { if (e.target.id === 'picker') { S.color = e.target.value; applyColor(); markColors(); } });
+colorsEl.addEventListener('click', e => { const b = e.target.closest('button.sw'); if (!b) return; UI.click(); setColor(b.dataset.c === 'auto' ? null : b.dataset.c, true); });
+colorsEl.addEventListener('input', e => { if (e.target.id === 'picker') { S.color = e.target.value; markColors(); } });
 colorsEl.addEventListener('change', e => { if (e.target.id === 'picker') setColor(e.target.value, true); });
 
+const ACH = [
+  {id:'first',  i:'👆', n:'First Squish',     d:'Squish anything',                  t:() => S.total >= 1},
+  {id:'t100',   i:'💯', n:'Centi-Squish',     d:'100 total squishes',               t:() => S.total >= 100},
+  {id:'t500',   i:'🔥', n:'Squish Addict',    d:'500 total squishes',               t:() => S.total >= 500},
+  {id:'t1000',  i:'🏆', n:'Squish Legend',    d:'1,000 total squishes',             t:() => S.total >= 1000},
+  {id:'t3000',  i:'👑', n:'Squish Royalty',   d:'3,000 total squishes',             t:() => S.total >= 3000},
+  {id:'c10',    i:'⚡', n:'Combo Starter',    d:'Hit a 10x combo',                  t:() => S.bestCombo >= 10},
+  {id:'c30',    i:'🌪️', n:'Squish Storm',     d:'Hit a 30x combo',                  t:() => S.bestCombo >= 30},
+  {id:'c75',    i:'☄️', n:'Unstoppable',      d:'Hit a 75x combo',                  t:() => S.bestCombo >= 75},
+  {id:'hold',   i:'🤲', n:'Deep Squeeze',     d:'Hold a squish for 2 seconds',      t:() => !!S.flags.hold},
+  {id:'stretch',i:'🫠', n:'Mega Stretch',     d:'Drag a squishy up really tall',    t:() => !!S.flags.stretch},
+  {id:'multi',  i:'🖐️', n:'Two-Hand Squish',  d:'Squish with 2+ fingers at once',   t:() => !!S.flags.multi},
+  {id:'pop50',  i:'🫧', n:'Bubble Popper',    d:'Pop 50 bubbles',                   t:() => S.pops >= 50},
+  {id:'sheet',  i:'📦', n:'Sheet Cleared',    d:'Pop a whole sheet of bubble wrap', t:() => !!S.flags.sheet},
+  {id:'flip3',  i:'🔄', n:'Pop It Pro',       d:'Flip the Pop It 3 times',          t:() => S.flips >= 3},
+  {id:'r40',    i:'⏱️', n:'Speed Squisher',   d:'Score 40+ in Squish Rush',         t:() => S.rushBest >= 40},
+  {id:'r90',    i:'🚀', n:'Turbo Thumbs',     d:'Score 90+ in Squish Rush',         t:() => S.rushBest >= 90},
+  {id:'paint',  i:'🎨', n:'Painter',          d:'Try 5 different colours',          t:() => S.colors.length >= 5},
+  {id:'explore',i:'🎧', n:'Sound Explorer',   d:'Squish 8 different squishies',     t:() => S.tried.length >= 8},
+  {id:'coll',   i:'🧺', n:'Collector',        d:'Unlock 10 squishies',              t:() => unlockedCount() >= 10},
+  {id:'all',    i:'🌈', n:'Full Collection',  d:'Unlock every squishy',             t:() => unlockedCount() >= TOYS.length},
+];
 function renderAch() {
   achsEl.innerHTML = ACH.map(a => `<div class="ach${S.ach.includes(a.id) ? '' : ' no'}"><span class="i">${a.i}</span><span><b>${a.n}</b>${a.d}</span></div>`).join('');
   $('#achCount').textContent = `${S.ach.filter(id => ACH.some(a => a.id === id)).length}/${ACH.length}`;
@@ -747,49 +1062,34 @@ function renderStats() {
 function flag(name) { if (!S.flags[name]) { S.flags[name] = true; checkAch(); save(); } }
 function checkAch() {
   let got = false;
-  for (const a of ACH) {
-    if (!S.ach.includes(a.id) && a.t()) {
-      S.ach.push(a.id); got = true;
-      toast(a.i, 'Achievement unlocked!', a.n);
-    }
-  }
-  if (got) { SFX.fanfare(); burst(W / 2, H * .2, 36, 1.5, {emoji:['🏆','✨','🎉']}); renderAch(); }
+  for (const a of ACH) if (!S.ach.includes(a.id) && a.t()) { S.ach.push(a.id); got = true; toast(a.i, 'Achievement unlocked!', a.n); }
+  if (got) { UI.fanfare(); burst(W / 2, H * .2, 36, 1.5, {emoji: ['🏆','✨','🎉']}); renderAch(); }
 }
 function checkUnlocks() {
-  for (const t of TOYS) {
-    if (S.total >= t.u && !S.seen.includes(t.id)) {
-      S.seen.push(t.id);
-      toast(t.e, 'New squishy unlocked!', t.name);
-      SFX.unlock(); renderToys();
-    }
-  }
+  for (const t of TOYS) if (S.total >= t.u && !S.seen.includes(t.id)) { S.seen.push(t.id); toast(t.e, 'New squishy unlocked!', t.name); UI.unlock(); renderToys(); }
   renderNext();
 }
 function checkAll() { checkUnlocks(); checkAch(); renderStats(); save(); }
 
-/* ---------- settings ---------- */
+/* ================= settings ================= */
 function renderTools() {
-  btnSound.textContent = S.sound ? '🔊' : '🔇';
-  btnSound.setAttribute('aria-pressed', S.sound);
-  btnHaptic.classList.toggle('off', !S.haptics);
-  btnHaptic.setAttribute('aria-pressed', S.haptics);
+  btnSound.textContent = S.sound ? (S.vol < .01 ? '🔈' : '🔊') : '🔇'; btnSound.setAttribute('aria-pressed', S.sound);
+  btnHaptic.classList.toggle('off', !S.haptics); btnHaptic.setAttribute('aria-pressed', S.haptics);
+  volEl.value = S.vol;
 }
-btnSound.addEventListener('click', () => { S.sound = !S.sound; SFX.click(); renderTools(); save(); });
-btnHaptic.addEventListener('click', () => { S.haptics = !S.haptics; buzz(30); SFX.click(); renderTools(); save(); });
+function applyVol() { if (master && ac) master.gain.setTargetAtTime(S.sound ? S.vol : 0, ac.currentTime, .03); }
+btnSound.addEventListener('click', () => { S.sound = !S.sound; applyVol(); UI.click(); renderTools(); save(); });
+volEl.addEventListener('input', () => { S.vol = +volEl.value; if (!S.sound && S.vol > 0) S.sound = true; A(); applyVol(); renderTools(); save(); });
+volEl.addEventListener('change', () => UI.click());
+btnHaptic.addEventListener('click', () => { S.haptics = !S.haptics; buzz(30); UI.click(); renderTools(); save(); });
 if (!('vibrate' in navigator)) btnHaptic.hidden = true;
 let resetArm = 0;
 btnReset.addEventListener('click', () => {
-  if (Date.now() - resetArm < 3000) {
-    resetting = true; clearTimeout(saveT);
-    try { localStorage.removeItem(KEY); } catch (e) {}
-    location.reload();
-  } else {
-    resetArm = Date.now(); btnReset.textContent = 'Tap again to wipe everything';
-    setTimeout(() => { btnReset.textContent = 'Reset progress'; }, 3000);
-  }
+  if (Date.now() - resetArm < 3000) { resetting = true; clearTimeout(saveT); try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); }
+  else { resetArm = Date.now(); btnReset.textContent = 'Tap again to wipe everything'; setTimeout(() => { btnReset.textContent = 'Reset progress'; }, 3000); }
 });
 
-/* ---------- start ---------- */
+/* ================= start ================= */
 TOYS.forEach(t => { if (S.total >= t.u && !S.seen.includes(t.id)) S.seen.push(t.id); });
 if (S.total < cur().u) S.toy = 'mochi';
 coach.hidden = S.total > 0;
