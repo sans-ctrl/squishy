@@ -37,3 +37,20 @@ The most satisfying squishy toy on the internet.
 | Combo | Squish again quickly |
 
 Single HTML file, no libraries.
+
+## 🛍️ The real shop (`store.html`)
+
+**▶ https://sans-ctrl.github.io/squishy/store.html**
+
+An online store for selling real squishies, with product pages, a basket, delivery or free collection, and a checkout. It starts in **preview mode**: it shows example products and won't send orders until you switch it on.
+
+### Setting it up
+
+Everything is in the `SHOP SETTINGS` block at the top of the script in `store.html`:
+
+1. **Products**: replace the examples with your real squishies (name, price in £, size, how many you have in `stock`). Put photos in an `img/` folder and set `img: 'img/your-photo.jpg'`. Without a photo, a drawn squishy is shown.
+2. **Basket orders**: set `orderEmail` to the address where orders should go. When a customer checks out, their order (items, total, address) is emailed to you. You then send them one payment link for the total, from Stripe or Revolut Business. For orders that arrive without the customer's email app, set `formEndpoint` to a free [Formspree](https://formspree.io) form URL.
+3. **Card payments (optional)**: create a payment link for a product in Stripe, turn on "let customers adjust quantity" and "collect shipping address", and paste it into that product's `pay` field. A **Buy now** button then appears so people can pay by card straight away. Stripe pays the money into your bank.
+4. **Go live**: set `live: true` and push. The preview banner disappears and orders are switched on.
+
+Delivery price, free-delivery amount, collection, the returns period and the privacy text are all in the same settings block.

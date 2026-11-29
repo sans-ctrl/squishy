@@ -34,7 +34,8 @@ button{font:inherit;color:inherit}
 @keyframes bump{40%{transform:scale(1.22)}}
 .tools{display:flex;gap:6px;align-items:center}
 .icon{width:42px;height:42px;border:0;border-radius:14px;background:var(--card);font-size:19px;cursor:pointer;box-shadow:0 6px 20px rgba(190,110,170,.14);transition:transform .15s}
-.icon:hover{transform:translateY(-2px)}.icon:active{transform:scale(.9)}.icon.off{opacity:.4;filter:grayscale(1)}
+.icon:hover{transform:translateY(-2px)}
+.shoplink{display:grid;place-items:center;text-decoration:none}.icon:active{transform:scale(.9)}.icon.off{opacity:.4;filter:grayscale(1)}
 .vol{display:flex;align-items:center;height:42px;padding:0 12px;border-radius:14px;background:var(--card);box-shadow:0 6px 20px rgba(190,110,170,.14)}
 .vol input{width:84px;accent-color:var(--pink);cursor:pointer}
 @media(max-width:640px){.stats{order:3;width:100%;margin:0}.stat{flex:1}.tools{margin-left:auto}.vol input{width:64px}}
@@ -183,6 +184,7 @@ footer{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--
     <div class="stat"><b id="sRush">0</b><small>rush best</small></div>
   </div>
   <div class="tools">
+    <a class="icon shoplink" href="store.html" title="Shop real squishies" aria-label="Shop real squishies">🛍️</a>
     <button id="btnSound" class="icon" aria-label="Sound on/off">🔊</button>
     <label class="vol" title="Volume"><input type="range" id="vol" min="0" max="1" step="0.01" aria-label="Volume"></label>
     <button id="btnHaptic" class="icon" aria-label="Vibration on/off">📳</button>
@@ -242,7 +244,7 @@ footer{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--
   </aside>
 </main>
 
-<footer>Made with sprinkles, squishes &amp; love ✨ <button class="link" id="btnReset">Reset progress</button></footer>
+<footer><a href="store.html" style="color:var(--pink);font-weight:900;text-decoration:none">🛍️ Shop real squishies →</a><br>Made with sprinkles, squishes &amp; love ✨ <button class="link" id="btnReset">Reset progress</button></footer>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script>

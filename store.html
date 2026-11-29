@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Squishy World Shop 🍡</title>
+<meta name="description" content="Real squishies: soft, slow-rising and seriously satisfying.">
+<meta name="theme-color" content="#ffd6ea">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+<style>
+:root{--ink:#5e3459;--soft:#9b7896;--pink:#ff4f9e;--pink2:#ff86bf;--bg:#fff7fb;--line:#f3dcec;--card:#fff;--ok:#1f9a5c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:ui-rounded,"SF Pro Rounded","Nunito","Varela Round","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.15}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+
+.preview{background:#fff3c4;color:#7a5600;text-align:center;font-weight:800;font-size:13.5px;padding:8px 14px}
+.nav{position:sticky;top:0;z-index:30;background:rgba(255,247,251,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{font-weight:900;font-size:21px;color:var(--pink);text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.brand span{color:var(--ink);font-weight:800}
+.nav nav{display:flex;gap:18px;margin-left:auto;font-weight:800;font-size:14.5px}
+.nav nav a{text-decoration:none;color:var(--soft)}
+.nav nav a:hover{color:var(--pink)}
+.bbtn{position:relative;border:0;background:var(--pink);color:#fff;font-weight:900;border-radius:99px;padding:10px 16px;cursor:pointer;box-shadow:0 6px 18px rgba(255,79,158,.3);white-space:nowrap}
+.bbtn b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:#fff;color:var(--pink);font-size:12.5px;margin-left:6px;padding:0 5px}
+.bump{animation:bump .3s}
+@keyframes bump{40%{transform:scale(1.15)}}
+@media(max-width:700px){.nav nav{display:none}.bbtn{margin-left:auto}}
+
+.hero{background:radial-gradient(circle at 85% 20%,#ffe0f0,transparent 45%),radial-gradient(circle at 10% 90%,#e6f4ff,transparent 45%),linear-gradient(160deg,#fff0f7,#f3eaff);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;padding-top:46px;padding-bottom:46px}
+.hero h1{font-size:clamp(34px,5.2vw,60px);font-weight:900;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero p{font-size:18px;color:var(--soft);max-width:30em;margin:16px 0 26px}
+.cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:900;padding:14px 24px;border-radius:99px;box-shadow:0 8px 24px rgba(94,52,89,.25)}
+.cta:hover{transform:translateY(-2px)}
+.heroArt{position:relative;height:340px}
+.heroArt img{position:absolute;width:52%;border-radius:32px;box-shadow:0 18px 40px rgba(160,80,140,.22);cursor:pointer;user-select:none;-webkit-user-drag:none;touch-action:manipulation}
+.heroArt .h1{left:4%;top:12%;width:50%;animation:float 6s ease-in-out infinite}
+.heroArt .h2{right:2%;top:0;width:44%;animation:float 7s ease-in-out -2s infinite}
+.heroArt .h3{right:14%;bottom:0;width:40%;animation:float 8s ease-in-out -4s infinite}
+@keyframes float{50%{translate:0 -10px}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:30px}.heroArt{height:240px}}
+
+.perks{border-bottom:1px solid var(--line);background:#fff}
+.perks .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;padding-top:14px;padding-bottom:14px;font-weight:800;font-size:14px;color:var(--soft)}
+
+.shop{padding:40px 0}
+.shophead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}
+.shophead h2{font-size:28px;font-weight:900;margin-right:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-weight:800;font-size:13.5px;cursor:pointer;color:var(--soft)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sort{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-weight:800;font-size:13.5px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 8px 26px rgba(185,110,170,.12);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(185,110,170,.2)}
+.cimg{position:relative;border:0;padding:0;background:none;cursor:pointer;display:block;width:100%;aspect-ratio:1;overflow:hidden}
+.cimg img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:12px;left:12px;font-size:12px;font-weight:900;border-radius:99px;padding:4px 10px;background:#fff;color:var(--pink)}
+.tag.low{color:#c75a00}.tag.sold{background:var(--ink);color:#fff}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cbody h3{font-size:17px;font-weight:900}
+.linkbtn{border:0;background:none;padding:0;cursor:pointer;text-align:left;font-weight:inherit}
+.meta{margin:0;color:var(--soft);font-size:13px;font-weight:700}
+.crow{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;gap:8px}
+.price{font-weight:900;font-size:19px}
+.add{border:0;border-radius:99px;background:#ffe3f1;color:var(--pink);font-weight:900;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.add:hover{background:var(--pink);color:#fff}
+.add:disabled{background:#eee;color:#aaa;cursor:default}
+.card.out .cimg img{filter:grayscale(.6);opacity:.7}
+
+.squ{transition:transform .12s ease-out;transform-origin:50% 85%}
+.squ.sq{transform:scale(1.1,.84)}
+.squ.wob{animation:wob .6s}
+@keyframes wob{0%{transform:scale(1.1,.84)}30%{transform:scale(.94,1.07)}55%{transform:scale(1.04,.97)}80%{transform:scale(.99,1.01)}100%{transform:scale(1)}}
+
+.info{padding:20px 0 40px}
+.info h2{font-size:26px;font-weight:900;margin-bottom:16px}
+.infos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.ibox{background:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 6px 20px rgba(185,110,170,.1)}
+.ibox h3{font-size:17px;font-weight:900;margin-bottom:6px}
+.ibox p{margin:0;color:var(--soft);font-size:14.5px}
+footer{border-top:1px solid var(--line);background:#fff;color:var(--soft);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;padding-top:20px;padding-bottom:28px}
+
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(60,25,55,.42);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.modal{background:#fff;border-radius:28px;max-width:860px;width:100%;max-height:calc(100vh - 32px);overflow:auto;position:relative;box-shadow:0 30px 80px rgba(60,20,60,.35);animation:pop .25s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer;font-size:18px}
+.pm{display:grid;grid-template-columns:1fr 1fr}
+.pm .pimg{background:#fff4fa;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-radius:28px 0 0 28px}
+.pm .pimg img{width:100%;height:100%;object-fit:cover;cursor:pointer;user-select:none;-webkit-user-drag:none}
+.pm .pinfo{padding:30px 28px;display:flex;flex-direction:column;gap:10px}
+.pm h2{font-size:28px;font-weight:900}
+.pm .price{font-size:26px}
+.pm .desc{color:var(--soft);margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{background:#fbeef6;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:800;color:var(--soft)}
+.hint{font-size:12.5px;color:var(--soft);font-weight:700}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;overflow:hidden}
+.qty button{border:0;background:#fff;width:38px;height:38px;cursor:pointer;font-size:18px;font-weight:900;color:var(--soft)}
+.qty span{min-width:34px;text-align:center;font-weight:900}
+.btn{border:0;border-radius:99px;padding:14px 20px;font-weight:900;cursor:pointer;font-size:15.5px;text-align:center;text-decoration:none;display:block}
+.btn.main{background:var(--pink);color:#fff;box-shadow:0 8px 22px rgba(255,79,158,.3)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.ghost{background:#fbeef6;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media(max-width:720px){.pm{grid-template-columns:1fr}.pm .pimg{border-radius:28px 28px 0 0}.pm .pinfo{padding:22px}}
+
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(420px,100%);background:#fff;box-shadow:-20px 0 60px rgba(60,20,60,.25);display:flex;flex-direction:column;animation:slide .25s ease-out}
+@keyframes slide{from{transform:translateX(100%)}}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dhead h2{font-size:22px;font-weight:900}
+.dhead .x{position:static;box-shadow:none;background:#fbeef6}
+.dlist{flex:1;overflow:auto;padding:10px 20px}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line img{width:64px;height:64px;border-radius:16px;object-fit:cover}
+.line h3{font-size:15px;font-weight:900}
+.line .lp{font-size:13px;color:var(--soft);font-weight:700}
+.line .qty button{width:30px;height:30px;font-size:15px}
+.line .qty span{min-width:26px;font-size:14px}
+.rm{border:0;background:none;color:var(--soft);font-size:12.5px;font-weight:800;cursor:pointer;text-decoration:underline;padding:4px 0 0}
+.empty{text-align:center;color:var(--soft);padding:50px 10px;font-weight:700}
+.empty div{font-size:54px}
+.dfoot{border-top:1px solid var(--line);padding:16px 20px 20px;display:grid;gap:8px}
+.sumrow{display:flex;justify-content:space-between;font-weight:700;color:var(--soft)}
+.sumrow.tot{color:var(--ink);font-weight:900;font-size:18px}
+.freebar{font-size:12.5px;font-weight:800;color:var(--pink);background:#fff0f7;border-radius:12px;padding:8px 10px}
+.freebar i{display:block;height:6px;border-radius:6px;background:#ffd9ea;margin-top:6px;overflow:hidden}
+.freebar i b{display:block;height:100%;background:var(--pink);border-radius:6px}
+
+.co{max-width:760px}
+.co .inner{padding:28px}
+.co h2{font-size:26px;font-weight:900;margin-bottom:4px}
+.cogrid{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;margin-top:16px}
+@media(max-width:720px){.cogrid{grid-template-columns:1fr}.co .inner{padding:22px 18px}}
+.field{display:grid;gap:5px;margin-bottom:12px}
+.field label{font-size:13px;font-weight:900}
+.field input,.field textarea{border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;background:#fffafd;width:100%}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--pink2);box-shadow:0 0 0 3px #ffe0ef}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.methods{display:grid;gap:8px;margin-bottom:14px}
+.method{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer}
+.method:has(input:checked){border-color:var(--pink);background:#fff3f9}
+.method input{margin-top:4px;accent-color:var(--pink)}
+.method b{display:block}
+.method small{color:var(--soft);font-weight:700}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--soft);font-weight:700;margin:6px 0 14px}
+.check input{margin-top:3px;accent-color:var(--pink)}
+.summary{background:#fff6fb;border-radius:20px;padding:16px;align-self:start;display:grid;gap:8px}
+.summary h3{font-size:16px;font-weight:900}
+.sline{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.err{background:#ffe8ea;color:#b0233a;border-radius:12px;padding:10px 12px;font-weight:800;font-size:13.5px;margin-bottom:12px}
+.note{background:#fff3c4;color:#7a5600;border-radius:12px;padding:10px 12px;font-weight:800;font-size:13.5px;margin-bottom:12px}
+.done{text-align:center;padding:10px 0}
+.done .big{font-size:64px}
+.ref{display:inline-block;font-weight:900;font-size:20px;letter-spacing:.06em;background:#fbeef6;border-radius:12px;padding:6px 14px;margin:8px 0}
+.steps{text-align:left;max-width:440px;margin:14px auto;color:var(--soft);font-weight:700;padding-left:22px}
+.steps li{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;z-index:90;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;padding:12px 18px;border-radius:99px;box-shadow:0 10px 30px rgba(60,20,60,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+@media(prefers-reduced-motion:reduce){.heroArt img{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<div class="preview" id="previewBar" hidden></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" id="brand">🍡 Squishy World <span>Shop</span></a>
+    <nav><a href="#shop">Shop</a><a href="#info">Delivery &amp; returns</a><a href="./">🎮 Play the game</a></nav>
+    <button class="bbtn" id="bbtn" aria-label="Open basket">🧺 Basket<b id="bcount">0</b></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Real squishies, <em>made to be squeezed.</em></h1>
+      <p id="tagline"></p>
+      <a class="cta" href="#shop">Shop squishies →</a>
+    </div>
+    <div class="heroArt" id="heroArt" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="perks"><div class="wrap" id="perks"></div></section>
+
+<main class="shop" id="shop">
+  <div class="wrap">
+    <div class="shophead">
+      <h2>All squishies</h2>
+      <div class="chips" id="chips"></div>
+      <select class="sort" id="sort" aria-label="Sort products">
+        <option value="featured">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<section class="info" id="info">
+  <div class="wrap">
+    <h2>Good to know</h2>
+    <div class="infos" id="infos"></div>
+  </div>
+</section>
+<footer><div class="wrap"><span id="copy"></span><span><a href="./">🎮 Play Squishy World</a></span></div></footer>
+
+<!-- product -->
+<div class="overlay" id="pmOv" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pmName">
+    <button class="x" data-close aria-label="Close">✕</button>
+    <div class="pm">
+      <div class="pimg"><img id="pmImg" class="squ" alt=""></div>
+      <div class="pinfo">
+        <span class="hint">👆 Press the picture to give it a squish</span>
+        <h2 id="pmName"></h2>
+        <div class="price" id="pmPrice"></div>
+        <p class="desc" id="pmDesc"></p>
+        <div class="facts" id="pmFacts"></div>
+        <div class="row" style="margin-top:6px">
+          <div class="qty"><button id="pmMinus" aria-label="Less">−</button><span id="pmQty">1</span><button id="pmPlus" aria-label="More">+</button></div>
+          <span class="hint" id="pmStock"></span>
+        </div>
+        <button class="btn main" id="pmAdd">Add to basket</button>
+        <a class="btn dark" id="pmBuy" target="_blank" rel="noopener" hidden>⚡ Buy now: pay by card</a>
+        <span class="hint" id="pmPayNote" hidden>Card payments are handled securely by Stripe. You'll enter your address there.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- basket -->
+<div class="overlay" id="bOv" hidden style="justify-content:flex-end;padding:0"></div>
+<aside class="drawer" id="drawer" hidden aria-label="Basket" role="dialog" aria-modal="true">
+  <div class="dhead"><h2>🧺 Your basket</h2><button class="x" data-close aria-label="Close basket">✕</button></div>
+  <div class="dlist" id="dlist"></div>
+  <div class="dfoot" id="dfoot"></div>
+</aside>
+
+<!-- checkout -->
+<div class="overlay" id="coOv" hidden>
+  <div class="modal co" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+    <button class="x" data-close aria-label="Close checkout">✕</button>
+    <div class="inner" id="coInner"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ======================================================================
+   ✏️  SHOP SETTINGS: edit this block to run your shop
+   ====================================================================== */
+const SHOP = {
+  live: false,            // false = preview mode (orders switched off). Change to true once the details below are real.
+  name: 'Squishy World Shop',
+  tagline: 'Soft, slow-rising and seriously satisfying squishies, packed with care and posted to your door.',
+  contactEmail: '',       // shown to customers, e.g. 'hello@yourshop.co.uk'
+  orderEmail: '',         // basket orders are emailed here (can be the same as contactEmail)
+  formEndpoint: '',       // optional: a Formspree form URL like 'https://formspree.io/f/abcdwxyz'. If set, orders go there instead of opening the customer's email app.
+  delivery: {
+    post: 3.49,           // delivery price in £
+    freeOver: 25,         // free delivery when the basket is at least this much (set to 0 to turn off)
+    postNote: 'Royal Mail, usually 2–4 working days',
+    collect: true,        // let people collect in person for free
+    collectNote: "We'll email you to arrange a time and place",
+  },
+  returnsDays: 14,
+  privacy: "We only use your name, email and address to sort out and deliver your order. We never share them or send marketing emails.",
+  // Products. price is in £. stock: how many you have (0 = sold out).
+  // img: a real photo, e.g. 'img/mochi.jpg' (leave '' to show the drawn squishy).
+  // pay: a Stripe Payment Link (https://buy.stripe.com/...) so people can pay by card straight away. Leave '' to use basket orders only.
+  products: [
+    {id:'mochi',   name:'Mochi Squishy',          price:4.99, emoji:'🍡', color:'#ffc4de', cat:'Food',    size:'10 cm', stock:12, isNew:true, desc:'Our classic slow-rise mochi. Squeeze it flat and watch it puff back up, nice and slowly.', img:'', pay:''},
+    {id:'straw',   name:'Strawberry Squishy',     price:3.99, emoji:'🍓', color:'#ffb3c1', cat:'Food',    size:'8 cm',  stock:20, desc:'A pocket-sized strawberry with a soft-touch skin. Smells faintly sweet.', img:'', pay:''},
+    {id:'bear',    name:'Squeaky Bear',           price:6.99, emoji:'🐻', color:'#ecd0b0', cat:'Animals', size:'12 cm', stock:8,  desc:'Plush-soft on the outside with a squeaker inside. Hee-hoo!', img:'', pay:''},
+    {id:'pudding', name:'Wobble Pudding',         price:5.49, emoji:'🍮', color:'#ffe39e', cat:'Food',    size:'9 cm',  stock:10, desc:'Extra-jiggly gel pudding that wobbles for ages after every squish.', img:'', pay:''},
+    {id:'frog',    name:'Boing Frog',             price:4.49, emoji:'🐸', color:'#bdf0b5', cat:'Animals', size:'9 cm',  stock:15, desc:'A bouncy little frog. Squash it, let go and it springs right back.', img:'', pay:''},
+    {id:'bread',   name:'Jumbo Slow-Rise Bread',  price:7.99, emoji:'🍞', color:'#f6dcaa', cat:'Food',    size:'15 cm', stock:6,  desc:'A big, dense loaf with the slowest rise in the shop. The ultimate stress squeeze.', img:'', pay:''},
+    {id:'donut',   name:'Sprinkle Donut',         price:4.99, emoji:'🍩', color:'#f9bdd5', cat:'Food',    size:'10 cm', stock:14, desc:'Pink-iced donut with printed sprinkles. Soft, squishy and not for eating!', img:'', pay:''},
+    {id:'slime',   name:'Jelly Slime Pot',        price:3.49, emoji:'🧪', color:'#b4f5c8', cat:'Slime',   size:'120 ml',stock:25, desc:'Stretchy, glossy jelly slime in a resealable pot. Makes the best squelches.', img:'', pay:''},
+    {id:'cloud',   name:'Cloud Squishy',          price:6.49, emoji:'☁️', color:'#e6f1ff', cat:'Cute',    size:'13 cm', stock:3,  desc:'Light, airy and super slow to rise. Like squeezing an actual cloud.', img:'', pay:''},
+    {id:'unicorn', name:'Rainbow Unicorn',        price:8.99, emoji:'🦄', color:'#f3d1ff', cat:'Animals', size:'14 cm', stock:0,  desc:'A pastel rainbow unicorn with a glittery horn. Back soon!', img:'', pay:''},
+  ],
+};
+/* ====================================================================== */
+
+const $ = s => document.querySelector(s);
+const money = n => new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP'}).format(n);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId = id => SHOP.products.find(p => p.id === id);
+const maxQty = p => p.stock === 0 ? 0 : (p.stock > 0 ? Math.min(p.stock, 20) : 20);
+const canTakeOrders = () => SHOP.live && (SHOP.formEndpoint || SHOP.orderEmail);
+const BKEY = 'squishyShop.basket.v1';
+let basket = [];
+try { basket = JSON.parse(localStorage.getItem(BKEY) || '[]').filter(i => byId(i.id) && i.qty > 0).map(i => ({id: i.id, qty: Math.min(i.qty, maxQty(byId(i.id)))})).filter(i => i.qty > 0); } catch (e) { basket = []; }
+const saveBasket = () => { try { localStorage.setItem(BKEY, JSON.stringify(basket)); } catch (e) {} };
+
+/* ---------- drawn product pictures (used until real photos are added) ---------- */
+function shade(hex, amt) {
+  let h = hex.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&');
+  const n = parseInt(h, 16), f = v => Math.round(amt < 0 ? v * (1 + amt) : v + (255 - v) * amt);
+  return `rgb(${f(n >> 16 & 255)},${f(n >> 8 & 255)},${f(n & 255)})`;
+}
+const artCache = {};
+function art(p) {
+  if (p.img) return p.img;
+  if (artCache[p.id]) return artCache[p.id];
+  const S = 480, c = document.createElement('canvas'); c.width = c.height = S;
+  const x = c.getContext('2d');
+  const bg = x.createLinearGradient(0, 0, S, S); bg.addColorStop(0, shade(p.color, .78)); bg.addColorStop(1, shade(p.color, .5));
+  x.fillStyle = bg; x.fillRect(0, 0, S, S);
+  x.fillStyle = 'rgba(255,255,255,.4)';
+  for (let i = 0; i < 16; i++) { x.beginPath(); x.arc((i * 97 + 40) % S, (i * 151 + 30) % S, 5 + (i % 3) * 4, 0, 7); x.fill(); }
+  const cx = S / 2, base = S * .8, rx = S * .32, ry = S * .27, top = base - 2 * ry;
+  x.save(); x.translate(cx, base + 6); x.scale(1, .18);
+  const sg = x.createRadialGradient(0, 0, 0, 0, 0, S * .32); sg.addColorStop(0, 'rgba(110,40,90,.3)'); sg.addColorStop(1, 'rgba(110,40,90,0)');
+  x.fillStyle = sg; x.beginPath(); x.arc(0, 0, S * .32, 0, 7); x.fill(); x.restore();
+  const path = new Path2D();
+  for (let i = 0; i <= 80; i++) {
+    const t = i / 80 * Math.PI * 2, co = Math.cos(t), si = Math.sin(t), y = si > 0 ? Math.pow(si, .6) : si;
+    const px = cx + rx * co * (1 + .07 * Math.max(0, si)), py = base - ry * (1 - y);
+    i ? path.lineTo(px, py) : path.moveTo(px, py);
+  }
+  path.closePath();
+  const g = x.createRadialGradient(cx - rx * .35, top + ry * .55, 4, cx, top + ry, rx * 1.3);
+  g.addColorStop(0, shade(p.color, .55)); g.addColorStop(.5, p.color); g.addColorStop(1, shade(p.color, -.22));
+  x.fillStyle = g; x.fill(path);
+  x.save(); x.clip(path);
+  const bs = x.createLinearGradient(0, top, 0, base); bs.addColorStop(.5, 'rgba(90,30,70,0)'); bs.addColorStop(1, 'rgba(90,30,70,.16)');
+  x.fillStyle = bs; x.fillRect(0, 0, S, S);
+  x.translate(cx - rx * .38, top + ry * .45); x.rotate(-.35); x.scale(1, .55);
+  const hg = x.createRadialGradient(0, 0, 0, 0, 0, rx * .38); hg.addColorStop(0, 'rgba(255,255,255,.95)'); hg.addColorStop(.6, 'rgba(255,255,255,.35)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = hg; x.beginPath(); x.arc(0, 0, rx * .38, 0, 7); x.fill();
+  x.restore();
+  x.globalAlpha = .35; x.strokeStyle = shade(p.color, -.4); x.lineWidth = 3; x.stroke(path); x.globalAlpha = 1;
+  x.font = `${S * .27 | 0}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.shadowColor = 'rgba(90,30,70,.2)'; x.shadowBlur = 10; x.shadowOffsetY = 6;
+  x.fillText(p.emoji, cx, top + ry * 1.1);
+  return (artCache[p.id] = c.toDataURL('image/png'));
+}
+
+/* ---------- little squish sound + squishable pictures ---------- */
+let ac = null, nb = null;
+function audio() {
+  if (!ac) {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    ac = new C(); nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = nb.getChannelData(0); let b = 0, mx = 0;
+    for (let i = 0; i < d.length; i++) { b = .97 * b + (Math.random() * 2 - 1) * .3; d[i] = b; mx = Math.max(mx, Math.abs(b)); }
+    for (let i = 0; i < d.length; i++) d[i] /= mx;
+  }
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function env(t, vol, att, dur) { const g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + att); g.gain.exponentialRampToValueAtTime(.0001, t + att + dur); g.connect(ac.destination); return g; }
+function squishSound() {
+  try {
+    if (!audio()) return;
+    const t = ac.currentTime + .005, p = .9 + Math.random() * .2;
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter();
+    s.buffer = nb; f.type = 'bandpass'; f.Q.value = 1.6;
+    f.frequency.setValueAtTime(1400 * p, t); f.frequency.exponentialRampToValueAtTime(380 * p, t + .16);
+    s.connect(f); f.connect(env(t, .9, .008, .17)); s.start(t, Math.random() * .5); s.stop(t + .25);
+    const o = ac.createOscillator(); o.frequency.setValueAtTime(120 * p, t); o.frequency.exponentialRampToValueAtTime(60 * p, t + .12);
+    o.connect(env(t, .35, .004, .12)); o.start(t); o.stop(t + .16);
+  } catch (e) {}
+}
+function popSound() {
+  try {
+    if (!audio()) return;
+    const t = ac.currentTime + .005, o = ac.createOscillator();
+    o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(1300, t + .06);
+    o.connect(env(t, .25, .003, .08)); o.start(t); o.stop(t + .1);
+  } catch (e) {}
+}
+function squishable(el) {
+  el.addEventListener('pointerdown', () => { el.classList.remove('wob'); el.classList.add('sq'); squishSound(); });
+  const up = () => { if (!el.classList.contains('sq')) return; el.classList.remove('sq'); void el.offsetWidth; el.classList.add('wob'); };
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.addEventListener(ev, up));
+  el.addEventListener('animationend', () => el.classList.remove('wob'));
+}
+
+/* ---------- page ---------- */
+let toastT = 0;
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200); }
+function renderStatic() {
+  document.title = SHOP.name + ' 🍡';
+  $('#tagline').textContent = SHOP.tagline;
+  $('#copy').textContent = `© ${new Date().getFullYear()} ${SHOP.name}`;
+  const pb = $('#previewBar');
+  if (!SHOP.live) { pb.textContent = '👀 Preview mode: example products and prices, orders are switched off.'; pb.hidden = false; }
+  else if (!canTakeOrders()) { pb.textContent = '⚠️ Shop owner: add an orderEmail or formEndpoint in the settings so basket orders can be sent.'; pb.hidden = false; }
+  const d = SHOP.delivery, anyPay = SHOP.products.some(p => p.pay);
+  const perks = [`🚚 Delivery ${money(d.post)}${d.freeOver ? `, free over ${money(d.freeOver)}` : ''}`];
+  if (d.collect) perks.push('🏠 Free collection');
+  perks.push(`↩️ ${SHOP.returnsDays}-day returns`);
+  if (anyPay) perks.push('🔒 Secure card payments');
+  $('#perks').innerHTML = perks.map(x => `<span>${esc(x)}</span>`).join('');
+  const hero = SHOP.products.filter(p => p.stock !== 0).slice(0, 3);
+  $('#heroArt').innerHTML = hero.map((p, i) => `<img class="h${i + 1} squ" src="${art(p)}" alt="" draggable="false">`).join('');
+  $('#heroArt').querySelectorAll('img').forEach(squishable);
+  const contact = SHOP.contactEmail ? `Questions? Email <a href="mailto:${esc(SHOP.contactEmail)}">${esc(SHOP.contactEmail)}</a> and we'll get back to you.` : 'Questions? Get in touch and we\'ll get back to you.';
+  $('#infos').innerHTML = [
+    ['🚚 Delivery', `${money(d.post)} by post (${esc(d.postNote)})${d.freeOver ? `, free when you spend ${money(d.freeOver)} or more` : ''}.${d.collect ? ` Or collect for free: ${esc(d.collectNote)}.` : ''}`],
+    ['↩️ Returns', `Changed your mind? Let us know within ${SHOP.returnsDays} days of getting your order, send the squishy back unused and we'll refund you.`],
+    ['💳 Paying', `${anyPay ? 'Use <b>Buy now</b> to pay by card straight away (handled securely by Stripe), or ' : ''}${anyPay ? 'add' : 'Add'} squishies to your basket and send your order: we'll email you a secure payment link for the total.`],
+    ['🔒 Your details', esc(SHOP.privacy)],
+    ['💌 Contact', contact],
+  ].map(([h, p]) => `<div class="ibox"><h3>${h}</h3><p>${p}</p></div>`).join('');
+}
+
+let filter = 'All', sortBy = 'featured';
+function renderChips() {
+  const cats = ['All', ...new Set(SHOP.products.map(p => p.cat))];
+  $('#chips').innerHTML = cats.map(c => `<button class="chip${c === filter ? ' on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+}
+function renderGrid() {
+  let list = SHOP.products.filter(p => filter === 'All' || p.cat === filter);
+  if (sortBy === 'low') list = [...list].sort((a, b) => a.price - b.price);
+  if (sortBy === 'high') list = [...list].sort((a, b) => b.price - a.price);
+  $('#grid').innerHTML = list.map(p => {
+    const out = p.stock === 0, low = p.stock > 0 && p.stock <= 3;
+    const tag = out ? '<span class="tag sold">Sold out</span>' : low ? `<span class="tag low">Only ${p.stock} left</span>` : p.isNew ? '<span class="tag">New</span>' : '';
+    return `<article class="card${out ? ' out' : ''}">
+      <button class="cimg" data-open="${esc(p.id)}" aria-label="View ${esc(p.name)}"><img class="squ" src="${art(p)}" alt="${esc(p.name)}" loading="lazy" draggable="false">${tag}</button>
+      <div class="cbody"><h3><button class="linkbtn" data-open="${esc(p.id)}">${esc(p.name)}</button></h3>
+        <p class="meta">${esc(p.cat)}${p.size ? ' · ' + esc(p.size) : ''}</p>
+        <div class="crow"><span class="price">${money(p.price)}</span><button class="add" data-add="${esc(p.id)}"${out ? ' disabled' : ''}>${out ? 'Sold out' : 'Add to basket'}</button></div>
+      </div></article>`;
+  }).join('');
+  $('#grid').querySelectorAll('img.squ').forEach(squishable);
+}
+
+/* ---------- basket ---------- */
+function totals(method = 'post') {
+  const sub = Math.round(basket.reduce((s, i) => s + byId(i.id).price * i.qty, 0) * 100) / 100, d = SHOP.delivery;
+  const del = method === 'collect' || sub === 0 ? 0 : (d.freeOver && sub >= d.freeOver ? 0 : d.post);
+  return {sub, del, total: Math.round((sub + del) * 100) / 100};
+}
+function addToBasket(id, qty = 1) {
+  const p = byId(id); if (!p || p.stock === 0) return;
+  const it = basket.find(i => i.id === id), had = it ? it.qty : 0, nq = Math.min(maxQty(p), had + qty);
+  if (nq === had) { toast(`That's all the ${p.name}s we have`); return; }
+  if (it) it.qty = nq; else basket.push({id, qty: nq});
+  saveBasket(); renderBasket(); popSound();
+  toast(`${p.emoji} Added ${nq - had > 1 ? (nq - had) + ' × ' : ''}${p.name}`);
+  const b = $('#bbtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+}
+function setQty(id, q) {
+  const p = byId(id), it = basket.find(i => i.id === id); if (!it) return;
+  it.qty = Math.max(0, Math.min(maxQty(p), q));
+  if (!it.qty) basket = basket.filter(i => i.id !== id);
+  saveBasket(); renderBasket();
+}
+function renderBasket() {
+  const n = basket.reduce((s, i) => s + i.qty, 0);
+  $('#bcount').textContent = n;
+  const list = $('#dlist'), foot = $('#dfoot');
+  if (!basket.length) {
+    list.innerHTML = '<div class="empty"><div>🧺</div>Your basket is empty.<br>Go find a squishy to squeeze!</div>';
+    foot.innerHTML = '<button class="btn ghost" data-close>Keep shopping</button>';
+    return;
+  }
+  list.innerHTML = basket.map(i => { const p = byId(i.id); return `<div class="line">
+    <img src="${art(p)}" alt="">
+    <div><h3>${esc(p.name)}</h3><div class="lp">${money(p.price)} each</div><button class="rm" data-rm="${esc(p.id)}">Remove</button></div>
+    <div style="text-align:right"><div class="qty"><button data-dec="${esc(p.id)}" aria-label="One less">−</button><span>${i.qty}</span><button data-inc="${esc(p.id)}" aria-label="One more">+</button></div><div class="lp" style="margin-top:6px">${money(p.price * i.qty)}</div></div>
+  </div>`; }).join('');
+  const t = totals('post'), d = SHOP.delivery;
+  const free = d.freeOver ? (t.sub >= d.freeOver ? '<div class="freebar">🎉 You get free delivery!</div>' : `<div class="freebar">Add ${money(d.freeOver - t.sub)} more for free delivery<i><b style="width:${Math.min(100, t.sub / d.freeOver * 100).toFixed(0)}%"></b></i></div>`) : '';
+  foot.innerHTML = `${free}
+    <div class="sumrow"><span>Subtotal</span><span>${money(t.sub)}</span></div>
+    <div class="sumrow"><span>Delivery</span><span>${t.del ? money(t.del) : 'Free'}${d.collect ? ' <small>(or free collection)</small>' : ''}</span></div>
+    <div class="sumrow tot"><span>Total</span><span>${money(t.total)}</span></div>
+    <button class="btn main" id="toCheckout">Checkout →</button>`;
+}
+
+/* ---------- overlays ---------- */
+let lastFocus = null;
+function openOv(id, focusSel) { lastFocus = document.activeElement; $(id).hidden = false; document.body.style.overflow = 'hidden'; setTimeout(() => { const f = $(focusSel); if (f) f.focus(); }, 30); }
+function closeAll() {
+  ['#pmOv', '#bOv', '#drawer', '#coOv'].forEach(s => { $(s).hidden = true; });
+  document.body.style.overflow = '';
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+function openBasket() { renderBasket(); $('#bOv').hidden = false; openOv('#drawer', '#drawer .x'); }
+
+let pmId = null, pmQty = 1;
+function openProduct(id) {
+  const p = byId(id); if (!p) return;
+  pmId = id; pmQty = 1;
+  const img = $('#pmImg'); img.src = art(p); img.alt = p.name;
+  $('#pmName').textContent = p.name;
+  $('#pmPrice').textContent = money(p.price);
+  $('#pmDesc').textContent = p.desc || '';
+  $('#pmFacts').innerHTML = [p.emoji + ' ' + p.cat, p.size && '📏 ' + p.size, p.stock === 0 ? '❌ Sold out' : p.stock > 0 && p.stock <= 3 ? `🔥 Only ${p.stock} left` : '✅ In stock'].filter(Boolean).map(f => `<span>${esc(f)}</span>`).join('');
+  updatePmQty();
+  const out = p.stock === 0, buy = $('#pmBuy');
+  $('#pmAdd').disabled = out; $('#pmAdd').textContent = out ? 'Sold out' : 'Add to basket';
+  buy.hidden = !(p.pay && SHOP.live && !out); $('#pmPayNote').hidden = buy.hidden;
+  if (!buy.hidden) buy.href = p.pay;
+  openOv('#pmOv', '#pmOv .x');
+}
+function updatePmQty() { const p = byId(pmId); $('#pmQty').textContent = pmQty; $('#pmStock').textContent = p.stock > 0 && pmQty >= maxQty(p) ? 'That\'s all we have' : ''; }
+
+/* ---------- checkout ---------- */
+let coMethod = 'post';
+function ref() { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let r = 'SQ-'; for (let i = 0; i < 5; i++) r += a[Math.random() * a.length | 0]; return r; }
+function summaryHTML(method) {
+  const t = totals(method);
+  return `<div class="summary"><h3>Order summary</h3>
+    ${basket.map(i => { const p = byId(i.id); return `<div class="sline"><span>${i.qty} × ${esc(p.name)}</span><span>${money(p.price * i.qty)}</span></div>`; }).join('')}
+    <div class="sline" style="color:var(--soft)"><span>Delivery</span><span>${t.del ? money(t.del) : 'Free'}</span></div>
+    <div class="sline" style="font-size:17px;font-weight:900"><span>Total</span><span>${money(t.total)}</span></div>
+    <div class="hint">You'll get a secure payment link for this total by email. Your order is confirmed once it's paid.</div></div>`;
+}
+function openCheckout() {
+  if (!basket.length) return;
+  $('#drawer').hidden = true; $('#bOv').hidden = true;
+  const d = SHOP.delivery;
+  if (!d.collect) coMethod = 'post';
+  $('#coInner').innerHTML = `<h2 id="coTitle">Checkout</h2><div class="hint">Send us your order and we'll email you a payment link.</div>
+  <div class="cogrid"><form id="coForm" novalidate>
+    ${!SHOP.live ? '<div class="note">👀 Preview mode: you can try checkout, but no order will be sent.</div>' : ''}
+    <div id="coErr" class="err" hidden></div>
+    <div class="two"><div class="field"><label for="fName">Name</label><input id="fName" autocomplete="name" required></div>
+    <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required></div></div>
+    <div class="methods">
+      <label class="method"><input type="radio" name="m" value="post"${coMethod === 'post' ? ' checked' : ''}><span><b>🚚 Post it to me: ${totals('post').del ? money(totals('post').del) : 'Free'}</b><small>${esc(d.postNote)}</small></span></label>
+      ${d.collect ? `<label class="method"><input type="radio" name="m" value="collect"${coMethod === 'collect' ? ' checked' : ''}><span><b>🏠 I'll collect it: Free</b><small>${esc(d.collectNote)}</small></span></label>` : ''}
+    </div>
+    <div id="addr"${coMethod === 'collect' ? ' hidden' : ''}>
+      <div class="field"><label for="fA1">Address line 1</label><input id="fA1" autocomplete="address-line1"></div>
+      <div class="field"><label for="fA2">Address line 2 (optional)</label><input id="fA2" autocomplete="address-line2"></div>
+      <div class="two"><div class="field"><label for="fTown">Town or city</label><input id="fTown" autocomplete="address-level2"></div>
+      <div class="field"><label for="fPost">Postcode</label><input id="fPost" autocomplete="postal-code"></div></div>
+    </div>
+    <div class="field"><label for="fNotes">Anything else? (optional)</label><textarea id="fNotes" rows="2"></textarea></div>
+    <label class="check"><input type="checkbox" id="fOk"><span>I'm happy for my details to be used to sort out this order. ${esc(SHOP.privacy)}</span></label>
+    <button class="btn main" type="submit" style="width:100%">Send my order</button>
+  </form><div id="coSum">${summaryHTML(coMethod)}</div></div>`;
+  $('#coOv').hidden = false; document.body.style.overflow = 'hidden';
+  setTimeout(() => $('#fName').focus(), 30);
+  $('#coForm').addEventListener('change', e => {
+    if (e.target.name === 'm') { coMethod = e.target.value; $('#addr').hidden = coMethod === 'collect'; $('#coSum').innerHTML = summaryHTML(coMethod); }
+  });
+  $('#coForm').addEventListener('submit', submitOrder);
+}
+function val(id) { const el = $(id); return el ? el.value.trim() : ''; }
+async function submitOrder(e) {
+  e.preventDefault();
+  const err = $('#coErr'), problems = [];
+  const name = val('#fName'), email = val('#fEmail');
+  if (!name) problems.push('your name');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push('a valid email');
+  const address = coMethod === 'post' ? {line1: val('#fA1'), line2: val('#fA2'), town: val('#fTown'), postcode: val('#fPost').toUpperCase()} : null;
+  if (address) {
+    if (!address.line1) problems.push('your address');
+    if (!address.town) problems.push('your town');
+    if (!/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/.test(address.postcode)) problems.push('a UK postcode');
+  }
+  if (!$('#fOk').checked) problems.push('a tick in the box');
+  if (problems.length) { err.textContent = 'Please add ' + problems.join(', ') + '.'; err.hidden = false; err.scrollIntoView({block: 'nearest'}); return; }
+  err.hidden = true;
+  const t = totals(coMethod), r = ref();
+  const items = basket.map(i => { const p = byId(i.id); return {name: p.name, qty: i.qty, price: p.price}; });
+  const lines = [
+    `New order ${r}`, '',
+    `Name: ${name}`, `Email: ${email}`,
+    `Delivery: ${coMethod === 'post' ? 'Post' : 'Collect in person'}`,
+    address ? `Address: ${[address.line1, address.line2, address.town, address.postcode].filter(Boolean).join(', ')}` : '',
+    '', 'Items:', ...items.map(i => `  ${i.qty} x ${i.name} @ ${money(i.price)} = ${money(i.qty * i.price)}`),
+    '', `Subtotal: ${money(t.sub)}`, `Delivery: ${t.del ? money(t.del) : 'Free'}`, `TOTAL: ${money(t.total)}`,
+    val('#fNotes') ? `\nNotes: ${val('#fNotes')}` : '',
+  ].filter(l => l !== '').join('\n');
+
+  if (!SHOP.live) { showDone(r, t, 'preview'); return; }
+  if (!canTakeOrders()) { err.textContent = "Sorry, this shop isn't taking orders just yet."; err.hidden = false; return; }
+  const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+  if (SHOP.formEndpoint) {
+    try {
+      const res = await fetch(SHOP.formEndpoint, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({_subject: `New order ${r} (${money(t.total)})`, _replyto: email, order: r, name, email, delivery: coMethod, address, items, subtotal: t.sub, delivery_cost: t.del, total: t.total, notes: val('#fNotes'), summary: lines})});
+      if (!res.ok) throw new Error('bad');
+      showDone(r, t, 'sent'); basket = []; saveBasket(); renderBasket(); return;
+    } catch (x) {
+      if (!SHOP.orderEmail) { btn.disabled = false; btn.textContent = 'Send my order'; err.textContent = "Couldn't send your order. Please check your connection and try again."; err.hidden = false; return; }
+    }
+  }
+  location.href = `mailto:${encodeURIComponent(SHOP.orderEmail).replace('%40', '@')}?subject=${encodeURIComponent(`Order ${r}`)}&body=${encodeURIComponent(lines)}`;
+  showDone(r, t, 'email', lines);
+}
+function showDone(r, t, how, lines) {
+  const steps = `<ol class="steps"><li>We check your order and make sure everything's in stock.</li><li>We email you a secure payment link for <b>${money(t.total)}</b>.</li><li>Once it's paid, we ${coMethod === 'post' ? 'post it out to you' : 'email you to arrange collection'}. 🎉</li></ol>`;
+  const head = how === 'preview' ? '<div class="note">👀 Preview mode: this is what customers will see. No order was sent.</div>' : '';
+  const title = how === 'email' ? 'Nearly done!' : how === 'sent' ? 'Order sent!' : 'Order sent! (preview)';
+  const extra = how === 'email'
+    ? `<p class="hint">Your email app should have opened with your order filled in. <b>Press send</b> to place it.</p><div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" id="again">Open email again</button><button class="btn main" id="sentIt">I've sent it ✓</button></div>`
+    : `<div class="row" style="justify-content:center;margin-top:10px"><button class="btn main" data-close>Back to the shop</button></div>`;
+  $('#coInner').innerHTML = `${head}<div class="done"><div class="big">📦</div><h2 id="coTitle">${title}</h2><div>Your order number</div><div class="ref">${esc(r)}</div>${steps}${extra}</div>`;
+  if (how === 'email') {
+    $('#again').addEventListener('click', () => { location.href = `mailto:${SHOP.orderEmail}?subject=${encodeURIComponent(`Order ${r}`)}&body=${encodeURIComponent(lines)}`; });
+    $('#sentIt').addEventListener('click', () => { basket = []; saveBasket(); renderBasket(); closeAll(); toast('Thanks for your order! 💖'); });
+  }
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-open],[data-add],[data-close],[data-cat],[data-inc],[data-dec],[data-rm],#bbtn,#toCheckout,#pmAdd,#pmMinus,#pmPlus');
+  if (!t) { if (e.target.classList && e.target.classList.contains('overlay')) closeAll(); return; }
+  if (t.dataset.open) openProduct(t.dataset.open);
+  else if (t.dataset.add) addToBasket(t.dataset.add);
+  else if ('close' in t.dataset) closeAll();
+  else if (t.dataset.cat) { filter = t.dataset.cat; renderChips(); renderGrid(); }
+  else if (t.dataset.inc) { const i = basket.find(x => x.id === t.dataset.inc); setQty(t.dataset.inc, i.qty + 1); }
+  else if (t.dataset.dec) { const i = basket.find(x => x.id === t.dataset.dec); setQty(t.dataset.dec, i.qty - 1); }
+  else if (t.dataset.rm) setQty(t.dataset.rm, 0);
+  else if (t.id === 'bbtn') openBasket();
+  else if (t.id === 'toCheckout') openCheckout();
+  else if (t.id === 'pmAdd') { addToBasket(pmId, pmQty); closeAll(); }
+  else if (t.id === 'pmMinus') { pmQty = Math.max(1, pmQty - 1); updatePmQty(); }
+  else if (t.id === 'pmPlus') { pmQty = Math.min(Math.max(1, maxQty(byId(pmId))), pmQty + 1); updatePmQty(); }
+});
+$('#bOv').addEventListener('click', closeAll);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+$('#sort').addEventListener('change', e => { sortBy = e.target.value; renderGrid(); });
+squishable($('#pmImg'));
+
+renderStatic(); renderChips(); renderGrid(); renderBasket();
+})();
+</script>
+</body>
+</html>
