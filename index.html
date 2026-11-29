@@ -136,7 +136,38 @@ footer{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--
 .toast b{font-size:15px}
 @keyframes tin{from{opacity:0;transform:translateY(-20px) scale(.8)}}
 @keyframes tout{to{opacity:0;transform:translateY(-12px) scale(.9)}}
-@media(prefers-reduced-motion:reduce){.bg span,.logo span,.coach{animation:none}}
+.stat.coins{background:linear-gradient(135deg,#fff8d6,#ffe9a6)}
+.stat.coins b{color:#d98200}
+.seg{display:flex;background:#fbeef6;padding:4px;border-radius:14px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:transparent;padding:8px 4px;border-radius:11px;font-weight:800;cursor:pointer;color:var(--soft);font-size:13.5px;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--pink);box-shadow:0 3px 10px rgba(200,100,170,.16)}
+.seg.mode button.on[data-v="sandbox"]{color:#21945f}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:9px}
+.item{position:relative;border:2px solid var(--rc,#eee);border-radius:18px;background:#fff;padding:9px 6px 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 4px 12px rgba(190,110,170,.12);transition:transform .15s}
+.item:hover{transform:translateY(-3px)}
+.item .ie{font-size:34px;line-height:1.15}
+.item .in{font-size:11.5px;font-weight:800;text-align:center;line-height:1.15;min-height:27px;display:flex;align-items:center}
+.item .rar{font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--rc)}
+.item .pr{margin-top:2px;font-size:12px;font-weight:900;border-radius:99px;padding:3px 10px;background:#fff1c2;color:#c27200;white-space:nowrap}
+.item.owned .pr{background:#f3edf6;color:var(--soft)}
+.item.eq{background:#fff1f8;box-shadow:0 0 0 3px var(--pink2)}
+.item.eq .pr{background:var(--pink);color:#fff}
+.item.poor .pr{opacity:.6}
+.item.poor .ie{filter:grayscale(.75);opacity:.55}
+.item.confirm .pr{background:#2bbf6a;color:#fff;animation:cpulse .6s infinite}
+.item.nope{animation:nope .35s}
+.gift{border:0;border-radius:99px;padding:5px 12px;font-weight:900;font-size:12px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ffc94a,#ff86b8);box-shadow:0 4px 12px rgba(255,140,90,.35);animation:cpulse 1.2s infinite}
+.headr{display:flex;gap:8px;align-items:center}
+.sbnote{font-size:12.5px;color:#1f8a58;background:#e2f7ec;border-radius:12px;padding:8px 10px;margin-bottom:10px;font-weight:700;line-height:1.35}
+.stage.r-mint{background:linear-gradient(#f3fff7,#e4faee 78%,#c6efd6 78.2%,#b5e6c8)}
+.stage.r-beach{background:radial-gradient(46px 46px at 84% 16%,#fff3b0 45%,transparent 48%),linear-gradient(#a9e2ff,#e6f7ff 58%,#fff4d8 78%,#ffe4a8 78.2%,#f5d58f)}
+.stage.r-candy{background:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 14px,transparent 14px 28px),linear-gradient(#ffd3eb,#ffe8f4 78%,#ffb0d5 78.2%,#ff9cc9)}
+.stage.r-rainbow{background:linear-gradient(180deg,#ffd0de,#ffe2c4 16%,#fff3bf 32%,#d4f5d6 48%,#cfe8ff 63%,#e6d8ff 78%,#d3bfff 78.2%,#c6acff)}
+.stage.r-night{background:radial-gradient(1.5px 1.5px at 20% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 62% 10%,#fff,transparent),radial-gradient(2px 2px at 42% 34%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 42%,#fff,transparent),radial-gradient(1px 1px at 9% 52%,#fff,transparent),radial-gradient(1px 1px at 30% 60%,#fff,transparent),radial-gradient(36px 36px at 82% 18%,#fff6cf 44%,transparent 47%),linear-gradient(#1d1846,#3a2c6c 78%,#2a2156 78.2%,#211a48)}
+.stage.r-space{background:radial-gradient(1.5px 1.5px at 15% 25%,#fff,transparent),radial-gradient(1px 1px at 35% 12%,#fff,transparent),radial-gradient(2px 2px at 58% 30%,#cfe8ff,transparent),radial-gradient(1.5px 1.5px at 82% 9%,#fff,transparent),radial-gradient(1px 1px at 92% 55%,#fff,transparent),radial-gradient(1px 1px at 6% 62%,#fff,transparent),radial-gradient(130px 60px at 25% 35%,rgba(180,120,255,.35),transparent),radial-gradient(150px 70px at 76% 45%,rgba(90,160,255,.3),transparent),linear-gradient(#0a0720,#1a1240 78%,#2a1f5e 78.2%,#20174e)}
+.stage.dark .tname{color:#cbb9f5}
+.stage.dark::after{background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.07) 38px 40px)}
+@media(prefers-reduced-motion:reduce){.bg span,.logo span,.coach,.gift{animation:none}}
 </style>
 </head>
 <body>
@@ -146,6 +177,7 @@ footer{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--
 <header class="top">
   <h1 class="logo"><span>🍡</span> Squishy World</h1>
   <div class="stats">
+    <div class="stat coins"><b id="sCoins">0</b><small>🪙 coins</small></div>
     <div class="stat"><b id="sTotal">0</b><small>squishes</small></div>
     <div class="stat"><b id="sCombo">0</b><small>best combo</small></div>
     <div class="stat"><b id="sRush">0</b><small>rush best</small></div>
@@ -192,9 +224,12 @@ footer{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--
 
   <aside class="side">
     <section class="card">
-      <div class="cardhead"><h2>Squishies</h2><span class="pill" id="toyCount"></span></div>
+      <div class="cardhead"><h2>🛒 Squishy Shop</h2><div class="headr"><button class="gift" id="gift" hidden>🎁 Daily gift</button><span class="pill" id="toyCount"></span></div></div>
+      <div class="seg mode" id="modeSeg"><button data-v="shop">🛒 Shop</button><button data-v="sandbox">🧪 Sandbox</button></div>
+      <div class="sbnote" id="sbNote" hidden>🧪 Sandbox: everything is free to try. Switch back to Shop to collect for real (your coins are safe).</div>
       <div class="next" id="next"></div>
-      <div class="toys" id="toys"></div>
+      <div class="seg" id="catSeg"><button data-v="toys">🍡 Squishies</button><button data-v="acc">🎀 Hats</button><button data-v="rooms">🏠 Rooms</button></div>
+      <div class="shopgrid" id="shop"></div>
     </section>
     <section class="card">
       <div class="cardhead"><h2>Colour</h2></div>
@@ -248,15 +283,46 @@ const TOYS = [
 ];
 const SHAPES = {mochi:{rx:1,ry:1}, tall:{rx:.9,ry:1.08}, round:{rx:1,ry:1.02}, loaf:{rx:1.13,ry:.86}, puddle:{rx:1.2,ry:.74}, cloud:{rx:1.1,ry:.9}, ghost:{rx:.9,ry:1.05}, star:{rx:1.05,ry:1.1}};
 const COLORS = ['auto','#ffc4de','#ffb3c1','#ffcbb0','#ffe39e','#bdf0b5','#b4f5c8','#c4eaff','#d8ccff','#e6c0ff','#f1f1f4'];
+const PRICE = {mochi:0,straw:0,bear:0,pudding:0,frog:50,bubble:100,peach:150,bread:250,donut:300,octo:400,panda:500,slime:650,cat:800,cloud:1000,unicorn:1300,dino:1600,cake:2000,planet:2500,ghost:3000,star:4000,crown:6000};
+TOYS.forEach(t => { t.price = PRICE[t.id] || 0; });
+const ACCS = [
+  {id:'sprout', e:'🌱', name:'Sprout',      price:90,   at:'top'},
+  {id:'bow',    e:'🎀', name:'Bow',         price:120,  at:'top'},
+  {id:'flower', e:'🌸', name:'Flower Clip', price:150,  at:'side'},
+  {id:'cap',    e:'🧢', name:'Cap',         price:200,  at:'top'},
+  {id:'starc',  e:'⭐', name:'Star Clip',   price:250,  at:'side'},
+  {id:'shades', e:'🕶️', name:'Cool Shades', price:350,  at:'eyes'},
+  {id:'phones', e:'🎧', name:'Headphones',  price:600,  at:'top'},
+  {id:'tophat', e:'🎩', name:'Top Hat',     price:800,  at:'top'},
+  {id:'halo',   e:'😇', name:'Halo',        price:1000, at:'halo'},
+  {id:'crown',  e:'👑', name:'Tiny Crown',  price:1500, at:'top'},
+];
+const ROOMS = [
+  {id:'pink',    e:'🎀', name:'Pink Room',   price:0},
+  {id:'mint',    e:'🌿', name:'Mint Garden', price:200},
+  {id:'beach',   e:'🏖️', name:'Beach',       price:400},
+  {id:'candy',   e:'🍭', name:'Candy Land',  price:700},
+  {id:'rainbow', e:'🌈', name:'Rainbow',     price:1000},
+  {id:'night',   e:'🌙', name:'Night Sky',   price:1200, dark:1},
+  {id:'space',   e:'🌌', name:'Deep Space',  price:2000, dark:1},
+];
+const CATS = {toys: TOYS, acc: ACCS, rooms: ROOMS};
+const rarity = p => p === 0 ? ['Starter','#c9b2c5'] : p <= 150 ? ['Common','#6cc47f'] : p <= 650 ? ['Rare','#4fa3ff'] : p <= 1600 ? ['Epic','#ad62ff'] : p <= 3000 ? ['Legendary','#ff9d1a'] : ['Mythic','#ff4f9e'];
 
 /* ================= save data ================= */
-const DEF = {total:0,squishes:0,pops:0,bestCombo:0,rushBest:0,flips:0,toy:'mochi',color:null,sound:true,vol:.8,haptics:true,ach:[],flags:{},colors:[],seen:[],tried:[]};
+const DEF = {total:0,squishes:0,pops:0,bestCombo:0,rushBest:0,flips:0,toy:'mochi',color:null,sound:true,vol:.8,haptics:true,ach:[],flags:{},colors:[],seen:[],tried:[],coins:100,owned:null,acc:null,room:'pink',sandbox:false,gift:'',told:[]};
 let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
-for (const k of ['ach','colors','seen','tried']) if (!Array.isArray(S[k])) S[k] = [];
+for (const k of ['ach','colors','seen','tried','told']) if (!Array.isArray(S[k])) S[k] = [];
 if (!S.flags || typeof S.flags !== 'object') S.flags = {};
 for (const k of ['total','squishes','pops','bestCombo','rushBest','flips']) S[k] = +S[k] || 0;
 S.vol = isNaN(+S.vol) ? .8 : clamp(+S.vol, 0, 1);
+if (!S.owned || typeof S.owned !== 'object') { // players from before the shop keep everything they unlocked
+  S.owned = {toys: TOYS.filter(t => t.price > 0 && S.total >= t.u).map(t => t.id), acc: [], rooms: []};
+  S.coins = Math.max(+S.coins || 0, 100 + Math.floor(S.total * .1));
+}
+for (const k of ['toys','acc','rooms']) if (!Array.isArray(S.owned[k])) S.owned[k] = [];
+S.coins = Math.max(0, Math.floor(+S.coins || 0)); S.sandbox = !!S.sandbox;
 let resetting = false, saveT = 0;
 const saveNow = () => { if (resetting) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const save = () => { clearTimeout(saveT); saveT = setTimeout(saveNow, 300); };
@@ -264,7 +330,7 @@ addEventListener('pagehide', saveNow);
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
 const cur = () => TOYS.find(t => t.id === S.toy) || TOYS[0];
 const curColor = () => S.color || cur().c;
-const unlockedCount = () => TOYS.filter(t => S.total >= t.u).length;
+const ownedToys = () => TOYS.filter(t => t.price === 0 || S.owned.toys.includes(t.id)).length;
 
 /* ================= sound engine =================
    Everything is synthesised live with the Web Audio API: pink-noise squelches,
@@ -552,6 +618,7 @@ function play(kind, x, o = {}) {
 const UI = {
   go(fn) { if (!A()) return; try { fn(ac.currentTime + .005, dest(0, 1)); } catch (e) {} },
   click() { this.go((t, d) => { L.click(t, d, .12, 2500); L.ping(t, d, 1800, .035, .08); }); },
+  chaching() { this.go((t, d) => { L.click(t, d, .25, 4000); L.ping(t, d, 2093, .12, .25); L.ping(t + .07, d, 2637, .12, .45); L.sprinkles(t + .02, d, 1, .09); L.bell(t + .14, d, 1046.5, .05); }); },
   unlock() { this.go((t, d) => [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => L.ping(t + i * .05, d, f, .07, .3))); },
   fanfare() { this.go((t, d) => { L.fanfare(t, d, 1, .14); L.bell(t + .3, d, 1046.5, .05); }); },
   combo() { this.go((t, d) => { L.zap(t, d, 1.6, .05); [659.25, 880, 1174.66, 1567.98].forEach((f, i) => L.pluck(t + .05 + i * .05, d, f, .1)); }); },
@@ -570,8 +637,8 @@ const stage = $('#stage'), tc = $('#toy'), tx = tc.getContext('2d'), msg = $('#m
 const comboEl = $('#combo'), comboN = $('#comboN'), comboBar = $('#comboBar');
 const rushHud = $('#rushHud'), rushTime = $('#rushTime'), rushScore = $('#rushScore'), rushBar = $('#rushBar'), cd = $('#countdown'), btnRush = $('#btnRush');
 const wrap = $('#wrap'), wrapMsg = $('#wrapMsg'), popit = $('#popit'), popitMsg = $('#popitMsg');
-const toysEl = $('#toys'), nextEl = $('#next'), colorsEl = $('#colors'), achsEl = $('#achs');
-const sTotal = $('#sTotal'), sCombo = $('#sCombo'), sRush = $('#sRush');
+const shopEl = $('#shop'), nextEl = $('#next'), colorsEl = $('#colors'), achsEl = $('#achs'), giftBtn = $('#gift'), modeSeg = $('#modeSeg'), catSeg = $('#catSeg'), sbNote = $('#sbNote');
+const sTotal = $('#sTotal'), sCombo = $('#sCombo'), sRush = $('#sRush'), sCoins = $('#sCoins');
 const btnSound = $('#btnSound'), volEl = $('#vol'), btnHaptic = $('#btnHaptic'), btnReset = $('#btnReset'), toastsEl = $('#toasts');
 const cv = $('#fx'), cx = cv.getContext('2d');
 
@@ -586,6 +653,7 @@ function floatAt(txt, x, y, cls = '') {
   document.body.appendChild(el); el.addEventListener('animationend', () => el.remove());
 }
 function toast(icon, title, sub) {
+  while (toastsEl.children.length >= 3) toastsEl.firstChild.remove();
   const el = document.createElement('div'); el.className = 'toast';
   el.innerHTML = `<span class="ti">${icon}</span><span><small>${title}</small><b>${sub}</b></span>`;
   toastsEl.appendChild(el); setTimeout(() => el.remove(), 3300);
@@ -701,13 +769,13 @@ function drawToy(now) {
   const sy = 1 - s + idle, sx = Math.max(.5, 1 + s * (s > 0 ? .7 : .42) - idle * .5);
   const fy = t.float ? 20 + Math.sin(now / 520) * 7 : 0, base = ground - fy;
   const lean = Math.tan(P.sk * Math.min(1, Math.abs(s) * 2.5 + .3) * Math.PI / 180), bot = SHAPE.maxY * RY;
-  let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9, ex = 0, ey = 0;
+  let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9, ex = 0, ey = 0, topI = 0;
   for (let i = 0; i < NP; i++) {
     const q = SHAPE[i], lx = q.x * RX - q.nx * D[i], ly = q.y * RY - q.ny * D[i], hgt = (bot - ly) * sy;
     let X = CX + lx * sx - lean * hgt, Y = base - hgt;
     if (!t.float && Y > ground) Y = ground;
     PTS[i][0] = X; PTS[i][1] = Y; ex += X; ey += Y;
-    if (X < minX) minX = X; if (X > maxX) maxX = X; if (Y < minY) minY = Y; if (Y > maxY) maxY = Y;
+    if (X < minX) minX = X; if (X > maxX) maxX = X; if (Y < minY) { minY = Y; topI = i; } if (Y > maxY) maxY = Y;
   }
   ex /= NP; ey /= NP;
   const w = maxX - minX, h = maxY - minY;
@@ -764,6 +832,29 @@ function drawToy(now) {
   tx.shadowColor = 'rgba(90,30,70,.18)'; tx.shadowBlur = 8; tx.shadowOffsetY = 4;
   tx.fillText(t.e, 0, 0); tx.restore();
   if (t.ring) ring(ex, ey, w * .78, h * .2, true, dark);
+  drawAcc(now, R, ex, ey, h, sx, sy, lean, topI);
+}
+function drawAcc(now, R, ex, ey, h, sx, sy, lean, topI) {
+  const a = S.acc && ACCS.find(x => x.id === S.acc); if (!a) return;
+  const qx = PTS[topI][0], qy = PTS[topI][1];
+  tx.save(); tx.textAlign = 'center'; tx.shadowColor = 'rgba(90,30,70,.2)'; tx.shadowBlur = 6; tx.shadowOffsetY = 3;
+  if (a.at === 'halo') {
+    tx.translate(qx, qy - R * .3 - Math.sin(now / 400) * 3); tx.scale(1, .3);
+    tx.beginPath(); tx.arc(0, 0, R * .42, 0, TAU); tx.strokeStyle = '#ffd54a'; tx.lineWidth = 10;
+    tx.shadowColor = 'rgba(255,200,60,.9)'; tx.shadowBlur = 16; tx.shadowOffsetY = 0; tx.stroke();
+  } else if (a.at === 'eyes') {
+    const ssy = Math.min(1.45, sy); tx.translate(ex, ey + h * .04 - R * .13 * ssy); tx.scale(Math.min(1.35, sx), ssy);
+    tx.font = `${R * .6 | 0}px ${EMOJI_FONT}`; tx.textBaseline = 'middle'; tx.fillText(a.e, 0, 0);
+  } else if (a.at === 'side') {
+    let bi = 0, bd = 9; const want = Math.PI * 1.5 - .75;
+    for (let i = 0; i < NP; i++) { const dd = Math.abs(SHAPE[i].th - want); if (dd < bd) { bd = dd; bi = i; } }
+    tx.translate(PTS[bi][0] + R * .1, PTS[bi][1] + R * .12); tx.rotate(-.35);
+    tx.font = `${R * .45 | 0}px ${EMOJI_FONT}`; tx.textBaseline = 'middle'; tx.fillText(a.e, 0, 0);
+  } else {
+    tx.translate(qx, qy + R * .15); tx.rotate(-Math.atan(lean) * .9); tx.scale(clamp(sx, .8, 1.25), 1);
+    tx.font = `${R * .62 | 0}px ${EMOJI_FONT}`; tx.textBaseline = 'bottom'; tx.fillText(a.e, 0, 0);
+  }
+  tx.restore();
 }
 function ring(x, y, rx, ry, front, col) {
   tx.save(); tx.translate(x, y + ry * .3); tx.rotate(-.25); tx.beginPath();
@@ -844,13 +935,13 @@ function doSquish(x, y) {
   if ([10,25,50,75,100,150,200,300].includes(combo)) comboMilestone(combo, bx, by);
   if (rush) rushScore.textContent = ++rush.score;
   msg.textContent = pick(mat().words);
-  floatAt('+1', bx + (Math.random() - .5) * 70, by - 50);
+  addCoins(1 + Math.floor(combo / 10), bx + (Math.random() - .5) * 70, by - 50);
   coach.hidden = true;
   checkAll();
 }
 function comboMilestone(n, x, y) {
   UI.combo(); buzz([15, 40, 15]);
-  floatAt(`🔥 ${n}x COMBO!`, x, y - 110, 'huge');
+  floatAt(`🔥 ${n}x COMBO!`, x, y - 110, 'huge'); addCoins(n, x, y - 160);
   burst(x, y, 40, 1.6); restartAnim(stage, 'shake');
 }
 let keyDown = false;
@@ -892,6 +983,7 @@ function endRush() {
   const sc = rush.score, best = sc > S.rushBest;
   rush = null; rushHud.hidden = true; btnRush.disabled = false;
   if (best) S.rushBest = sc;
+  if (sc > 0) { addCoins(sc); toast('⏱️', 'Rush bonus', `+${sc} 🪙`); }
   if (mode === 'squish') {
     clearTimeout(cdTimer);
     cd.innerHTML = `<div><small>TIME!</small><b>${sc}</b><small>${best ? '🎉 NEW BEST!' : 'best: ' + S.rushBest}</small></div>`;
@@ -922,11 +1014,11 @@ swipeGrid(wrap, '.bub', b => b.classList.contains('popped'), b => {
   const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
   UI.pop(x); buzz(8);
   burst(x, y, 6, .6, {colors: ['#ffffff','#cfe9ff','#e8dcff'], emoji: Math.random() < .25 ? ['🫧'] : null, ringColor: '#9fd0f5'});
-  S.pops++; S.total++; bubLeft--;
+  S.pops++; S.total++; S.coins++; bubLeft--;
   wrapMsg.textContent = `${pick(['pop!','plip!','pop pop!','crack!','snap!'])} ${48 - bubLeft}/48`;
   checkAll();
   if (bubLeft === 0) {
-    flag('sheet'); wrapMsg.textContent = 'Sheet cleared! 🎉 Fresh one coming…'; UI.fanfare();
+    flag('sheet'); addCoins(25); wrapMsg.textContent = 'Sheet cleared! 🎉 +25 🪙 Fresh one coming…'; UI.fanfare();
     const wr = wrap.getBoundingClientRect(); burst(wr.left + wr.width / 2, wr.top + wr.height / 2, 40, 1.6, {colors: ['#ffffff','#cfe9ff','#ffc4de'], emoji: ['🫧','✨']});
     setTimeout(() => { buildWrap(); UI.crinkle(); wrapMsg.textContent = 'Fresh sheet! Pop pop pop 🫧'; }, 900);
   }
@@ -946,11 +1038,11 @@ swipeGrid(popit, '.pi', b => b.classList.contains('down'), b => {
   const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, col = b.dataset.c;
   UI.bloop(x); buzz(9);
   burst(x, y, 5, .5, {colors: [col, '#ffffff'], emoji: null, ringColor: col});
-  S.pops++; S.total++; piLeft--;
+  S.pops++; S.total++; S.coins++; piLeft--;
   popitMsg.textContent = `${pick(['bloop!','pop!','boop!','plop!','squish!'])} ${36 - piLeft}/36`;
   checkAll();
   if (piLeft === 0) {
-    S.flips++; popitMsg.textContent = 'FLIP! 🔄';
+    S.flips++; addCoins(25); popitMsg.textContent = 'FLIP! 🔄 +25 🪙';
     setTimeout(() => {
       UI.flip(); restartAnim(popit, 'flip');
       setTimeout(() => { popit.querySelectorAll('.pi').forEach(p => { p.classList.remove('down'); p.setAttribute('aria-label', 'Pop it bubble'); }); piLeft = 36; popitMsg.textContent = `Flipped ${S.flips} time${S.flips === 1 ? '' : 's'}! Go again 🌈`; }, 330);
@@ -977,35 +1069,108 @@ function setMode(m) {
 }
 
 /* ================= panels ================= */
-function renderToys() {
-  toysEl.innerHTML = TOYS.map(t => {
-    const locked = S.total < t.u;
-    return `<button class="toybtn${t.id === S.toy ? ' on' : ''}${locked ? ' locked' : ''}" data-id="${t.id}" title="${locked ? 'Unlocks at ' + t.u.toLocaleString() + ' squishes' : t.name}" aria-label="${t.name}${locked ? ' (locked)' : ''}"><span class="e">${t.e}</span>${locked ? `<span class="lk">🔒${t.u >= 1000 ? (t.u / 1000) + 'k' : t.u}</span>` : ''}</button>`;
+/* ================= shop & sandbox ================= */
+let cat = 'toys', confirmKey = null, confirmT = 0, shopSig = '';
+function owns(c, id) { const it = CATS[c].find(x => x.id === id); if (!it) return false; return S.sandbox || it.price === 0 || S.owned[c].includes(id); }
+function isEq(c, id) { return c === 'toys' ? S.toy === id : c === 'acc' ? S.acc === id : S.room === id; }
+function addCoins(n, x, y) { if (n <= 0) return; S.coins += n; if (x != null) floatAt(`+${n} 🪙`, x, y, n >= 10 ? 'huge' : ''); }
+function sigOf() { return S.sandbox + cat + confirmKey + CATS[cat].map(it => owns(cat, it.id) ? (isEq(cat, it.id) ? 'e' : 'o') : S.coins >= it.price ? 'a' : 'p').join(''); }
+function refreshShop() { if (sigOf() !== shopSig) renderShop(); }
+function renderShop() {
+  shopSig = sigOf();
+  shopEl.innerHTML = CATS[cat].map(it => {
+    const own = owns(cat, it.id), eq = isEq(cat, it.id), [rn, rc] = rarity(it.price), conf = confirmKey === cat + ':' + it.id;
+    const poor = !own && S.coins < it.price, trial = S.sandbox && it.price > 0 && !S.owned[cat].includes(it.id);
+    const label = eq ? (cat === 'acc' ? 'Wearing' : 'Equipped') : own ? (trial ? 'Try it' : cat === 'acc' ? 'Wear' : 'Use') : conf ? 'Tap to buy!' : `🪙 ${it.price.toLocaleString()}`;
+    return `<button class="item${own ? ' owned' : ''}${eq ? ' eq' : ''}${poor ? ' poor' : ''}${conf ? ' confirm' : ''}" data-id="${it.id}" style="--rc:${rc}" aria-label="${it.name}, ${rn}. ${label}"><span class="rar">${rn}</span><span class="ie">${it.e}</span><span class="in">${it.name}</span><span class="pr">${label}</span></button>`;
   }).join('');
-  $('#toyCount').textContent = `${unlockedCount()}/${TOYS.length}`;
+  $('#toyCount').textContent = S.sandbox ? '🧪 Sandbox' : `🍡 ${ownedToys()}/${TOYS.length}`;
+  modeSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.v === 'sandbox') === S.sandbox));
+  catSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === cat));
+  sbNote.hidden = !S.sandbox;
 }
 function renderNext() {
-  const nx = TOYS.find(t => S.total < t.u);
-  if (!nx) { nextEl.innerHTML = '<span>🌈 You unlocked every squishy!</span>'; return; }
-  const prev = Math.max(0, ...TOYS.filter(t => t.u <= S.total).map(t => t.u)), f = (S.total - prev) / (nx.u - prev);
-  nextEl.innerHTML = `<span>Next: <b>${nx.e} ${nx.name}</b></span><span>${S.total.toLocaleString()} / ${nx.u.toLocaleString()}</span><i><b style="width:${(f * 100).toFixed(1)}%"></b></i>`;
+  if (S.sandbox) { nextEl.innerHTML = `<span>🧪 Try anything you like!</span><span>🪙 ${S.coins.toLocaleString()} saved</span>`; return; }
+  const left = [];
+  for (const [c, list] of Object.entries(CATS)) for (const it of list) if (!owns(c, it.id)) left.push(it);
+  if (!left.length) { nextEl.innerHTML = '<span>🌈 You own the whole shop!</span>'; return; }
+  left.sort((a, b) => a.price - b.price);
+  const can = left.filter(it => it.price <= S.coins);
+  if (can.length) { const it = can[can.length - 1]; nextEl.innerHTML = `<span>✨ You can buy <b>${it.e} ${it.name}</b>!</span><span>🪙 ${S.coins.toLocaleString()}</span>`; return; }
+  const it = left[0], f = S.coins / it.price;
+  nextEl.innerHTML = `<span>Saving for <b>${it.e} ${it.name}</b></span><span>🪙 ${S.coins.toLocaleString()} / ${it.price.toLocaleString()}</span><i><b style="width:${(f * 100).toFixed(1)}%"></b></i>`;
 }
-toysEl.addEventListener('click', e => {
-  const b = e.target.closest('.toybtn'); if (!b) return;
-  const t = TOYS.find(x => x.id === b.dataset.id);
-  if (S.total < t.u) {
+shopEl.addEventListener('click', e => {
+  const b = e.target.closest('.item'); if (!b) return;
+  const it = CATS[cat].find(x => x.id === b.dataset.id), key = cat + ':' + it.id;
+  if (owns(cat, it.id)) { equip(cat, it.id); return; }
+  const r = b.getBoundingClientRect();
+  if (S.coins < it.price) {
     UI.locked(); restartAnim(b, 'nope');
-    const r = b.getBoundingClientRect(); floatAt(`🔒 ${(t.u - S.total).toLocaleString()} more`, r.left + r.width / 2, r.top, 'small');
+    floatAt(`need ${(it.price - S.coins).toLocaleString()} more 🪙`, r.left + r.width / 2, r.top, 'small');
     return;
   }
+  if (confirmKey !== key || Date.now() - confirmT > 3000) {
+    confirmKey = key; confirmT = Date.now(); UI.click(); renderShop();
+    setTimeout(() => { if (confirmKey === key && Date.now() - confirmT >= 2900) { confirmKey = null; renderShop(); } }, 3000);
+    return;
+  }
+  confirmKey = null; S.coins -= it.price; S.owned[cat].push(it.id);
+  UI.chaching(); buzz([10, 30, 10]);
+  burst(r.left + r.width / 2, r.top + r.height / 2, 30, 1.4, {colors: ['#ffd54a','#ffffff','#ffb3d9'], emoji: ['🪙','✨', it.e]});
+  toast(it.e, 'You bought', it.name);
+  equip(cat, it.id, true);
+  flag('shop'); checkAll();
+});
+function equip(c, id, quiet) {
   if (mode !== 'squish') setMode('squish');
-  if (t.id === S.toy) return;
-  S.toy = t.id; S.color = null;
-  applyToy(); renderToys(); renderColors(); UI.unlock();
-  P.s = -.3; P.v = 0;
-  const r = stage.getBoundingClientRect(); burst(r.left + SW / 2, r.top + SH * .45, 16, 1.1);
-  msg.textContent = `${t.name}! Give it a squish.`;
-  save();
+  if (c === 'toys') {
+    if (S.toy !== id) {
+      S.toy = id; S.color = null; applyToy(); renderColors(); P.s = -.3; P.v = 0;
+      msg.textContent = `${cur().name}! Give it a squish.`;
+      const r = stage.getBoundingClientRect(); burst(r.left + SW / 2, r.top + SH * .45, 16, 1.1);
+    }
+  } else if (c === 'acc') {
+    S.acc = S.acc === id ? null : id; P.v += 2.5;
+    msg.textContent = S.acc ? `Looking good in that ${ACCS.find(a => a.id === id).name.toLowerCase()}!` : 'Hat off!';
+  } else { S.room = id; applyRoom(); msg.textContent = `Welcome to ${ROOMS.find(r => r.id === id).name}!`; }
+  if (!quiet) UI.unlock();
+  renderShop(); save();
+}
+function applyRoom() {
+  const rm = ROOMS.find(r => r.id === S.room) || ROOMS[0];
+  ROOMS.forEach(r => stage.classList.remove('r-' + r.id));
+  stage.classList.add('r-' + rm.id); stage.classList.toggle('dark', !!rm.dark);
+}
+function fixEquips(quiet) {
+  let toyChanged = false;
+  if (!owns('toys', S.toy)) { S.toy = 'mochi'; S.color = null; toyChanged = true; }
+  if (S.acc && !owns('acc', S.acc)) S.acc = null;
+  if (!owns('rooms', S.room)) S.room = 'pink';
+  if (!quiet) { if (toyChanged) { applyToy(); renderColors(); } applyRoom(); }
+}
+modeSeg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const sb = b.dataset.v === 'sandbox'; if (sb === S.sandbox) return;
+  if (sb) S.pre = {toy: S.toy, acc: S.acc, room: S.room, color: S.color};
+  S.sandbox = sb; confirmKey = null;
+  if (!sb) { if (S.pre) { Object.assign(S, S.pre); S.pre = null; } fixEquips(true); applyToy(); renderColors(); applyRoom(); }
+  UI.click(); renderShop(); renderNext(); save();
+  toast(sb ? '🧪' : '🛒', sb ? 'Sandbox mode' : 'Shop mode', sb ? 'Everything is free to try!' : 'Earn coins and buy for real');
+});
+catSeg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.v === cat) return;
+  cat = b.dataset.v; confirmKey = null; UI.click(); renderShop();
+});
+function today() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
+function renderGift() { giftBtn.hidden = S.gift === today(); }
+giftBtn.addEventListener('click', () => {
+  if (S.gift === today()) return;
+  S.gift = today();
+  const r = giftBtn.getBoundingClientRect();
+  addCoins(150, r.left + r.width / 2, r.top); UI.chaching();
+  burst(r.left + r.width / 2, r.top + r.height / 2, 24, 1.2, {colors: ['#ffd54a','#ffffff','#ff8fb8'], emoji: ['🪙','🎁']});
+  toast('🎁', 'Daily gift', '+150 🪙'); renderGift(); checkAll();
 });
 function applyToy() { buildShape(); tname.textContent = cur().name; stage.setAttribute('aria-label', `${cur().name}. Press to squish, hold to squeeze, drag up to stretch.`); }
 function renderColors() {
@@ -1047,8 +1212,11 @@ const ACH = [
   {id:'r90',    i:'🚀', n:'Turbo Thumbs',     d:'Score 90+ in Squish Rush',         t:() => S.rushBest >= 90},
   {id:'paint',  i:'🎨', n:'Painter',          d:'Try 5 different colours',          t:() => S.colors.length >= 5},
   {id:'explore',i:'🎧', n:'Sound Explorer',   d:'Squish 8 different squishies',     t:() => S.tried.length >= 8},
-  {id:'coll',   i:'🧺', n:'Collector',        d:'Unlock 10 squishies',              t:() => unlockedCount() >= 10},
-  {id:'all',    i:'🌈', n:'Full Collection',  d:'Unlock every squishy',             t:() => unlockedCount() >= TOYS.length},
+  {id:'shop',   i:'🛍️', n:'First Purchase',   d:'Buy something in the shop',        t:() => !!S.flags.shop},
+  {id:'drip',   i:'😎', n:'Drip',             d:'Own 5 hats',                       t:() => S.owned.acc.length >= 5},
+  {id:'decor',  i:'🏡', n:'Decorator',        d:'Own 3 rooms',                      t:() => S.owned.rooms.length >= 3},
+  {id:'coll',   i:'🧺', n:'Collector',        d:'Own 10 squishies',                 t:() => ownedToys() >= 10},
+  {id:'all',    i:'🌈', n:'Full Collection',  d:'Own every squishy',                t:() => ownedToys() >= TOYS.length},
 ];
 function renderAch() {
   achsEl.innerHTML = ACH.map(a => `<div class="ach${S.ach.includes(a.id) ? '' : ' no'}"><span class="i">${a.i}</span><span><b>${a.n}</b>${a.d}</span></div>`).join('');
@@ -1058,18 +1226,26 @@ function renderStats() {
   const tot = S.total.toLocaleString();
   if (sTotal.textContent !== tot) { sTotal.textContent = tot; restartAnim(sTotal, 'bump'); }
   sCombo.textContent = S.bestCombo; sRush.textContent = S.rushBest;
+  const co = S.coins.toLocaleString(); if (sCoins.textContent !== co) { sCoins.textContent = co; restartAnim(sCoins, 'bump'); }
 }
 function flag(name) { if (!S.flags[name]) { S.flags[name] = true; checkAch(); save(); } }
 function checkAch() {
   let got = false;
-  for (const a of ACH) if (!S.ach.includes(a.id) && a.t()) { S.ach.push(a.id); got = true; toast(a.i, 'Achievement unlocked!', a.n); }
+  for (const a of ACH) if (!S.ach.includes(a.id) && a.t()) { S.ach.push(a.id); got = true; S.coins += 100; toast(a.i, 'Achievement unlocked!', `${a.n} · +100 🪙`); }
   if (got) { UI.fanfare(); burst(W / 2, H * .2, 36, 1.5, {emoji: ['🏆','✨','🎉']}); renderAch(); }
 }
-function checkUnlocks() {
-  for (const t of TOYS) if (S.total >= t.u && !S.seen.includes(t.id)) { S.seen.push(t.id); toast(t.e, 'New squishy unlocked!', t.name); UI.unlock(); renderToys(); }
-  renderNext();
+function checkAfford() {
+  if (!S.sandbox) {
+    let best = null;
+    for (const [c, list] of Object.entries(CATS)) for (const it of list) {
+      const k = c + ':' + it.id;
+      if (it.price > 0 && !S.owned[c].includes(it.id) && S.coins >= it.price && !S.told.includes(k)) { S.told.push(k); if (!best || it.price > best.price) best = it; }
+    }
+    if (best) { toast(best.e, 'You can afford it! 🛒', best.name); UI.unlock(); }
+  }
+  renderNext(); refreshShop();
 }
-function checkAll() { checkUnlocks(); checkAch(); renderStats(); save(); }
+function checkAll() { checkAch(); checkAfford(); renderStats(); save(); }
 
 /* ================= settings ================= */
 function renderTools() {
@@ -1090,10 +1266,9 @@ btnReset.addEventListener('click', () => {
 });
 
 /* ================= start ================= */
-TOYS.forEach(t => { if (S.total >= t.u && !S.seen.includes(t.id)) S.seen.push(t.id); });
-if (S.total < cur().u) S.toy = 'mochi';
+fixEquips(true);
 coach.hidden = S.total > 0;
-applyToy(); renderToys(); renderNext(); renderColors(); renderAch(); renderStats(); renderTools();
+applyToy(); applyRoom(); renderShop(); renderNext(); renderColors(); renderAch(); renderStats(); renderTools(); renderGift();
 requestAnimationFrame(t => { lastT = t; frame(t); });
 })();
 </script>
