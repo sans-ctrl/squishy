@@ -6,6 +6,12 @@ The most satisfying squishy toy on the internet.
 
 ## What's inside
 
+- **🧪 Squishy Sandbox** (free for everyone, right in the browser): a physics playground where every squishy is a real soft body. Grab them, squeeze them, drag them around, flick to throw them and watch them squish into each other and pile up. Each one makes its own sound when it lands.
+  - Tools: ✋ Grab, 👇 Drop, 💥 Boom, 🧲 Magnet. Plus gravity modes (normal, moon, zero, upside down), Shake, Rain and Clear.
+  - Works with several fingers at once on a phone.
+  - Link straight to it: `https://sans-ctrl.github.io/squishy/#sandbox`, or `?try=bread#sandbox` to open with one squishy (the shop's "Try it free" buttons use this).
+- **✨ Squishy Maker**: design your own from 24 shapes (heart, bunny, star, cat, crown and more). Pick a colour, a face (cute, cat, wow, sleepy, cool), a sticker, any of the 21 sounds, how soft it is and how big. Your creations are saved and live in the sandbox.
+- **Every squishy has its own shape and look**: bear ears, frog eyes, strawberry seeds, donut icing and sprinkles, unicorn horn and mane, dino spikes, crown jewels, planet ring and more. Each has a cute face that blinks, squints when squished and looks surprised when thrown.
 - **Soft-body squishies**: they dent exactly where you press, bulge out around your finger and wobble back. Drag your finger along the top to roll the dent, or use several fingers at once on a phone.
 - **21 squishies, each with its own sound**:
   - Squeaky Bear with a real squeaky-toy "hee-hoo"
@@ -21,8 +27,8 @@ The most satisfying squishy toy on the internet.
   - **7 rooms**, like a beach, Candy Land, Night Sky or Deep Space
 - **Sandbox mode**: flip the switch and everything in the shop is free to try. Switch back and your coins, items and outfit are exactly where you left them.
 - **Combos play a tune**: squish fast and each squish adds a note.
-- **3 modes**: Squish, endless Bubble Wrap (with crisp pops) and a rainbow Pop It that flips over.
-- **20s Squish Rush**, 23 achievements, custom colours, a volume slider and phone vibration.
+- **4 modes**: Squish, Sandbox, endless Bubble Wrap (with crisp pops) and a rainbow Pop It that flips over.
+- **20s Squish Rush**, 26 achievements, custom colours, a volume slider and phone vibration.
 - Progress saves automatically in your browser.
 
 ## Controls

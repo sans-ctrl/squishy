@@ -175,7 +175,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-bet
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" id="brand">🍡 Squishy World <span>Shop</span></a>
-    <nav><a href="#shop">Shop</a><a href="#info">Delivery &amp; returns</a><a href="./">🎮 Play the game</a></nav>
+    <nav><a href="#shop">Shop</a><a href="#info">Delivery &amp; returns</a><a href="./#sandbox">🧪 Squishy Sandbox</a><a href="./">🎮 Game</a></nav>
     <button class="bbtn" id="bbtn" aria-label="Open basket">🧺 Basket<b id="bcount">0</b></button>
   </div>
 </header>
@@ -185,7 +185,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-bet
     <div>
       <h1>Real squishies, <em>made to be squeezed.</em></h1>
       <p id="tagline"></p>
-      <a class="cta" href="#shop">Shop squishies →</a>
+      <div class="row"><a class="cta" href="#shop">Shop squishies →</a><a class="cta" href="./#sandbox" style="background:#fff;color:var(--ink)">🧪 Play with them free</a></div>
     </div>
     <div class="heroArt" id="heroArt" aria-hidden="true"></div>
   </div>
@@ -233,6 +233,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-bet
         </div>
         <button class="btn main" id="pmAdd">Add to basket</button>
         <a class="btn dark" id="pmBuy" target="_blank" rel="noopener" hidden>⚡ Buy now: pay by card</a>
+        <a class="btn ghost" id="pmTry" href="./#sandbox">🧪 Try it free in the online sandbox</a>
         <span class="hint" id="pmPayNote" hidden>Card payments are handled securely by Stripe. You'll enter your address there.</span>
       </div>
     </div>
@@ -513,6 +514,7 @@ function openProduct(id) {
   $('#pmAdd').disabled = out; $('#pmAdd').textContent = out ? 'Sold out' : 'Add to basket';
   buy.hidden = !(p.pay && SHOP.live && !out); $('#pmPayNote').hidden = buy.hidden;
   if (!buy.hidden) buy.href = p.pay;
+  $('#pmTry').href = './?try=' + encodeURIComponent(p.id) + '#sandbox';
   openOv('#pmOv', '#pmOv .x');
 }
 function updatePmQty() { const p = byId(pmId); $('#pmQty').textContent = pmQty; $('#pmStock').textContent = p.stock > 0 && pmQty >= maxQty(p) ? 'That\'s all we have' : ''; }
